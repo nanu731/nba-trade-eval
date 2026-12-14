@@ -57,3 +57,14 @@ No new hypothesis used 2025–26 outcomes. The frozen evaluation is reproduced w
 | What if earlier roster changes are accounted for? | 547 listed players become 525 after 29 exits, three transfers and seven restorations. The isolated Knicks projection rises from +1.34 to +1.39 per 100. Detroit remains −1.29 at display precision. | Use dated evidence for exploratory scenarios. Preserve original results and do not choose adjustments by later forecast error. |
 
 Reproduce with the commands in README.md. Study records are in results/fit_run.json, results/calibration_run.json, results/placebo_summary.json and results/adjusted.json. Detailed results use the same file prefixes. No production claim follows from these comparisons.
+
+## December 13, 2026 ET · development follow-up
+
+Both tests use 60 team-seasons from 2023–24 and 2024–25. Keep the original reference and player estimates.
+
+| Test | Comparison RMSE | Alternative RMSE | Decision |
+|---|---:|---:|---|
+| [Shared game workload](continuity.md) added to controls | 4.3650 | 4.3828 | Error rose in both seasons. No continuity adjustment. |
+| [Restore all 93 plausible assignments](opening_sensitivity.md) to original listings | 4.3547 | 4.4879 | Error rose in both seasons. Offer as a sensitivity check only. |
+
+The [pair search](pairs.md) tests scenario arithmetic. No counterfactual outcomes exist for scoring it. The [2027–28 test](prospective.md) remains unscored. No new model was compared on 2025–26.

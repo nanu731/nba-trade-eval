@@ -53,13 +53,14 @@ function render(){
    }
   }else rows=ps.map(p=>{
    const selected=trades[i].has(p.id), active=!absent.has(p.id);
-   return `<tr class="${selected?'chosen':''}"><td><label><input type="checkbox" id="send-${p.id}" data-side="${i}" data-id="${p.id}" ${selected?'checked':''}><span>${esc(p.name)} <small>${esc(p.pos)}${p.priorOnly?' · Prior seasons only':''}${p.last && p.last<'2024-01-10'?' · Last listed '+esc(p.last):''}</small></span></label></td><td>${p.mpg.toFixed(1)}</td><td class="${tone(p.impact)}">${p.minutes?signed(p.impact):'—'}</td><td><button class="status" id="active-${p.id}" data-id="${p.id}" aria-pressed="${active}" aria-label="${esc(p.name)} active">${active?'Active':'Out'}</button></td></tr>`;
+   return `<tr class="${selected?'chosen':''}"><td><label><input type="checkbox" id="send-${p.id}" data-side="${i}" data-id="${p.id}" ${selected?'checked':''}><span>${esc(p.name)} <small>${esc(p.pos)}${p.candidate?' · Pregame candidate':p.priorOnly?' · Prior seasons only':''}${p.last && p.last<'2024-01-10'?' · Last listed '+esc(p.last):''}</small></span></label></td><td>${p.mpg.toFixed(1)}</td><td class="${tone(p.impact)}">${p.minutes?signed(p.impact):'—'}</td><td><button class="status" id="active-${p.id}" data-id="${p.id}" aria-pressed="${active}" aria-label="${esc(p.name)} active">${active?'Active':'Out'}</button></td></tr>`;
   }).join('');
   return `<article class="sheet"><div class="row"><h3>${title(c)}</h3><div class="tiny">${minutes?'Minutes':moving[i].length+' selected'}</div></div><table aria-label="${title(c)} ${minutes?'rotation':'roster'}"><thead><tr>${head.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${rows}</tbody></table></article>`;
  }).join('');
  $('announce').textContent=pair.map((c,i)=>title(c)+' change '+$('delta'+i).textContent).join(', ');
  $('jump').textContent=pair.map((c,i)=>c+' '+$('delta'+i).textContent).join('   /   ')+'   ↑ Summary';
  explain(projections);
+ costPanel(moving);
  linkSetup();
  $('override').hidden=!lock;
  if(lock)$('overrideText').textContent=lock.name+(absent.has(lock.id)?' is out. The minutes override is paused.':' set to '+lock.mp+' minutes at destination.');
@@ -102,7 +103,7 @@ function show(view,focus=false){
  });
  $('context').hidden=!['lab','scout'].includes(view);
  $('rosterAudit').hidden=$('context').hidden||!!DATA.cut;
- $('rosterNotice').hidden=$('context').hidden||!!DATA.cut;
+ $('rosterNotice').hidden=$('context').hidden||$('modeLabel').hidden;
  ticker();
  if(focus){
   $(view+'Tab').focus({preventScroll:true});
@@ -114,6 +115,8 @@ function loadSnapshot(key,defaultDeal=false,adjusted=true){
  DATA=ARCHIVE.snapshots[key];
  const deadline=key==='deadline';
  $('snapshot').value=key;
+ $('costLimits').hidden=!deadline;
+ $('budget').value=$('buyerBudget').value='any';
  $('preset').hidden=!deadline;
  $('window').textContent=deadline?'Rest of 2023–24 · Regular season':'Full regular season · Historical';
  $('caution').textContent=(deadline?
@@ -123,8 +126,11 @@ function loadSnapshot(key,defaultDeal=false,adjusted=true){
  $('method').textContent=deadline?
   'The deadline forecast uses games before February 7, 2024. It combines 65% of prior team net rating with 35% of a centered rotation estimate from offensive and defensive regressions. We apply the full change from the proposed rotation.':
   'The six-month model uses game margins and player minutes from seasons before October 1, '+key+'. Older games lose half their weight every six months. We center the original 30 team ratings at zero and keep that reference fixed after a swap.';
- $('modeLabel').hidden=!deadline;
- $('rosterAudit').hidden=$('rosterNotice').hidden=!deadline||$('context').hidden;
+ $('modeLabel').hidden=!deadline&&!ARCHIVE.openings[key];
+ $('rosterAudit').hidden=!deadline||$('context').hidden;
+ $('rosterNotice').hidden=$('modeLabel').hidden||$('context').hidden;
+ options('rosterMode',deadline?[['adjusted','Dated adjustments'],['original','Original replay']]:
+  [['original','Opening listings'],['adjusted','Add pregame candidates']],'original');
  $('rosterNotice').textContent='';
  if(deadline){trades=[new Set(),new Set()];absent.clear();setRoster(adjusted)}
  $('workload').value='auto';

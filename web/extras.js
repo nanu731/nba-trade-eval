@@ -5,6 +5,7 @@ function table(label,h,rs){
  return '<div class="scrolling" tabindex="0" role="region" aria-label="'+esc(label)+'"><table><thead><tr>'+h.map(t=>'<th scope="col">'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+rs.map(row=>'<tr>'+row.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
 const changeCell=v=>'<span class="'+tone(v)+'">'+signed(v)+'</span>';
+const playerLabel=p=>p.name+(p.candidate?' · Pregame candidate':'');
 let chosenBuyer;
 function destinations(){
  const c=$('origin').value,ps=DATA.teams[c].players,p=ps.find(q=>q.id===+$('target').value);
@@ -56,18 +57,23 @@ function destinations(){
    count+' of '+eligible.length+' swaps with prior minutes project neither team to lose ground. Counts use unrounded values. Select a return to test it.':
    'No swaps have prior minutes for both players. Missing impact is set to zero.';
   $('offers').innerHTML=table('One-for-one changes',['Return',c+' Δ',k+' Δ'],swaps.map(([q,a,b])=>[
-    '<button class="link" data-pid="'+q.id+'">'+esc(q.name)+'</button>'+(q.minutes?'':'<small>No prior minutes</small>'),changeCell(a),changeCell(b)]));
+    '<button class="link" data-pid="'+q.id+'">'+esc(playerLabel(q))+'</button>'+(q.minutes?'':'<small>No prior minutes</small>'),changeCell(a),changeCell(b)]));
   $('offers').onclick=e=>{
    if(e.target.dataset.pid)openSwap(c,k,[p.id],[+e.target.dataset.pid],workload?{...workload,destination:k}:null);
   };
  }
  offers();
 }
-function choose(){
+function choose(announce=false){
+ const old=$('target').selectedOptions[0]?.textContent;
+ $('playerChange').textContent='';
  const players=DATA.teams[$('origin').value].players;
  const previous=$('target').value;
- options('target',players.map(p=>[p.id,p.name]),previous||'3062679');
- if(previous!==$('target').value)$('workload').value='auto';
+ options('target',players.map(p=>[p.id,playerLabel(p)]),previous||'3062679');
+ if(previous!==$('target').value){
+  $('workload').value='auto';
+  if(announce&&old)$('playerChange').textContent=old+' is absent from this roster. Now showing '+$('target').selectedOptions[0].textContent+' at projected minutes.';
+ }
  chosenBuyer=null;destinations();
 }
 function following(){
@@ -78,7 +84,7 @@ function following(){
  const other=DATA.teams[k].players;
  for(const [id,players] of [['out',retained],['inc',other]]){
   const previous=$(id).value;
-  const choices=players.map(p=>[p.id,p.name]);
+  const choices=players.map(p=>[p.id,playerLabel(p)]);
   if($(id).options.length&&!players.some(p=>String(p.id)===previous))choices.unshift(['','Choose player']);
   options(id,choices,previous);
  }
@@ -120,6 +126,8 @@ function deals(){
   const sent=c=>deal.players.filter(p=>p.src===c).map(p=>p.pid);
   openSwap(a,b,sent(a),sent(b));
  };
+ $('dealCost').hidden=!deal.players.length;
+ $('dealPrices').innerHTML=deal.players.length?moneyTable(deal.teams.map(t=>t.team),deal.players):'';
  $('terms').hidden=deal.id!=='bogdanovic';
  $('gafford').hidden=deal.id!=='gafford';
 }
@@ -148,8 +156,8 @@ function start(){
  options('origin',codes.map(c=>[c,title(c)]),'NY');
  options('workload',[['auto','Projected'],...[8,12,16,20,24,28,32,36,40].map(n=>[n,n+' minutes'])],'auto');
  $('origin').onchange=()=>{$('workload').value='auto';choose()};
- $('target').onchange=()=>{chosenBuyer=null;$('workload').value='auto';destinations()};
- $('workload').onchange=destinations;
+ $('target').onchange=()=>{$('playerChange').textContent='';chosenBuyer=null;$('workload').value='auto';destinations()};
+ $('workload').onchange=()=>{$('playerChange').textContent='';destinations()};
  $('linkbar').onchange=following;
  $('delay').oninput=following;
  options('package',ARCHIVE.packages.map(d=>[d.id,d.title]),'bogdanovic');

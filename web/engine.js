@@ -25,12 +25,12 @@ function rate(code,ps,lock=null){
   return {players,net:club.net+points(players)-points(rotation(club.players))};
 }
 function interval(before,after) {
-  const diffs=Array(200).fill(0);
+  const diffs=new Float64Array(200);
   for(const [team,dir] of [[before,-1],[after,1]])for(const p of team.players){
     const arr=DATA.draws[p.id];
     for(let i=0;i<200;i++)diffs[i]+=dir*p.mp*arr[i]/4800;
   }
-  diffs.sort((a,b)=>a-b);
+  diffs.sort();
   return [diffs[20],diffs[179]];
 }
 
@@ -72,7 +72,8 @@ function components(keep,deal){
 
 // Both teams must clear their own user-defined change in net rating.
 // A shared weekly refit is one sensitivity scenario, not one simulated future.
-function allSwaps(code,player,workload){
+function allSwaps(code,player,workload,size=1){
+ if(size!==1&&size!==2)throw Error('Choose one or two return players');
  const source=DATA.teams[code];
  const remaining=source.players.filter(q=>q.id!==player.id);
  if(remaining.length!==source.players.length-1)throw Error('Unknown source player');
@@ -81,16 +82,56 @@ function allSwaps(code,player,workload){
  for(const [team,buyer] of Object.entries(DATA.teams)){
    if(team===code)continue;
    const b0=rate(team,buyer.players);
-   for(const q of buyer.players){
-    const a=rate(code,[...remaining,q]);
-    const b=rate(team,[...buyer.players.filter(r=>r.id!==q.id),player],workload);
-    swaps.push({team,q,home:a.net-a0.net,away:b.net-b0.net,
-      known:player.minutes>0&&q.minutes>0,homeRange:interval(a0,a),awayRange:interval(b0,b)});
+   function offer(players){
+    const a=rate(code,[...remaining,...players]);
+    const b=rate(team,[...buyer.players.filter(q=>!players.includes(q)),player],workload);
+    swaps.push({team,players,home:a.net-a0.net,away:b.net-b0.net,
+      known:player.minutes>0&&players.every(q=>q.minutes>0),
+      homeRange:interval(a0,a),awayRange:interval(b0,b)});
+   }
+   const pool=[...buyer.players].sort((a,b)=>a.id-b.id);
+   for(let i=0;i<pool.length;i++){
+    if(size===1)offer([pool[i]]);
+    else for(let j=i+1;j<pool.length;j++)offer([pool[i],pool[j]]);
    }
  }
- return swaps.sort((a,b)=>b.home-a.home||b.away-a.away||a.q.id-b.q.id);
+ return swaps.sort((a,b)=>b.home-a.home||b.away-a.away||a.players[0].id-b.players[0].id||
+   (size===2?a.players[1].id-b.players[1].id:0));
 }
 function qualify(swaps,homeMin,awayMin,stress=false){
  return swaps.filter(s=>s.known && s.home>=homeMin && s.away>=awayMin &&
    (!stress||(s.homeRange[0]>=homeMin&&s.awayRange[0]>=awayMin)));
+}
+
+function exchangeCost(charges,sent,received){
+ function sum(ids){
+   let total=0;
+   for(const id of ids){
+     const amount=charges[id]?.usd;
+     if(!Number.isSafeInteger(amount)||amount<0)return null;
+     total+=amount;
+   }
+   return total;
+ }
+ const a=sum(sent),b=sum(received);
+ return {sent:a,received:b,delta:a===null||b===null?null:b-a};
+}
+
+function expandOpening(source,change){
+ const draws={...source.draws},teams={};
+ for(const [code,club] of Object.entries(source.teams)){
+   teams[code]={net:change.net[code],players:club.players.slice()};
+ }
+ for(const {player,team,draws:values} of change.additions){
+   teams[team].players.push(player);
+   draws[player.id]=values;
+ }
+ for(const t of Object.values(teams))t.players.sort((a,b)=>b.mpg-a.mpg);
+ return {...source,teams,draws};
+}
+
+// The buyer's change is the opposite of the seller's before adjustments.
+function withinBudget(delta,seller,buyer){
+ if(seller==='any'&&buyer==='any')return true;
+ return Number.isFinite(delta)&&(seller==='any'||delta<=+seller)&&(buyer==='any'||-delta<=+buyer);
 }

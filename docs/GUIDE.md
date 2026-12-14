@@ -1,4 +1,4 @@
-# NBA Trade Lab v2
+# NBA Trade Lab v3
 
 Open **TradeLab.html** in a browser. The file includes all calculations needed for the interactive views and works offline. The source links open external sites only when selected. This is a private historical study. No paid service or inference server is required.
 
@@ -7,11 +7,19 @@ See **CASES.md** for worked comparisons of Hart, Green and Jerome.
 ## Try a trade
 
 1. The February 2024 view opens with New York and Detroit. Dated adjustments change New York’s projection to **+1.39** points per 100 possessions. Detroit’s is **−1.29**. Switch to **Original replay** to reproduce +1.34 and −1.29. Open **What drives the change?** for minutes, outgoing contributions and the return each team needs to break even.
-2. **Players** starts with Josh Hart. His projected value to New York over internal replacements is +1.03 per 100 in the adjusted scenario. Washington gains the most from simply adding him (+2.00). A swap also costs the buyer a player. Open **Find returns across all 29 teams**. With both minimums at zero, one of 505 eligible swaps passes. Selecting Rui Hachimura shows +0.03 for New York and +0.07 for the Lakers. Neither team clears zero throughout the central refit range. Test the lower ends with the checkbox.
+2. **Players** starts with Josh Hart. His projected value to New York over internal replacements is +1.03 per 100 in the adjusted scenario. Washington gains the most from simply adding him (+2.00). A swap also costs the buyer a player. Open **Find returns for Josh Hart**. With both minimums at zero, one of 505 eligible swaps passes. Selecting Rui Hachimura shows +0.03 for New York and +0.07 for the Lakers. Neither team clears zero throughout the central refit range. Test the lower ends with the checkbox.
 3. Choose Cleveland’s Ty Jerome at 32 minutes. Compare his projected personal totals and team margin separately. The workload carries into a swap. Try Golden State’s Draymond Green as another case. No named player gets a special adjustment.
 4. **Active** takes a player out of both rotations. **Minute changes** shows who absorbs the playing time. In **Link a second trade**, a delay of 100% leaves no time for the follow-up to contribute.
 5. **Deals** preserves the original February replay. Detroit’s change across all deadline transactions is about −0.26. Adding that to the isolated result would double count the transaction. Explore the Knicks–Pistons pick scenarios or the Dallas–Washington contract option.
 6. Choose an opening snapshot for a full regular season. Changing snapshots clears the deal and workload. **Backtest** remains fixed throughout.
+
+## Compare packages
+
+In **Players**, select Golden State and Draymond Green on the adjusted February roster. Open **Find returns for Draymond Green**, choose **Two players**, leave the minimums at zero and select **Zoom to matches**. Read Golden State’s change across the chart and the buyer’s change vertically. The table gives the same comparisons in text. Choose a pair to inspect the rotations.
+
+With the default workload, 17 of 4,178 eligible pairs clear both minimums. Require both lower endpoints to clear zero and none remain. Turn the checkbox off and change the ranking to see what each team would prefer. Only 315 eligible pairs have complete contract figures. Either cost limit excludes all unpriced returns. A limit of zero allows the team to save money or break even. These limits apply to the annual charges of exchanged contracts only.
+
+For the 2023–24 or 2024–25 opening, choose **Add pregame candidates** to test missing names. Reports were available after October 1. The alternative assumes all candidates can play. The original evaluation stays fixed in **Backtest**.
 
 ## What the model earned
 

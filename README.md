@@ -19,6 +19,27 @@ Only one of 505 one-for-one swaps with prior minutes for both players leaves bot
 
 Both ranges cross zero. Changing the weights assigned to past games can erase either small gain. [Compare Hart, Draymond Green and Ty Jerome](docs/CASES.md).
 
+## What if the other team offers two players?
+
+Using the same February rosters, we checked every pair from each potential buyer. Both teams had to break even in points per 100 possessions. The last column applies the same test to the low end of each team’s refit range.
+
+| Player offered | Eligible pairs | Both estimates pass | Both lower ends pass |
+|---|---:|---:|---:|
+| Josh Hart | 4,161 | 0 | 0 |
+| Draymond Green | 4,178 | 17 | 0 |
+| Ty Jerome at 32 minutes | 4,194 | 0 | 0 |
+
+Among the 17 qualifying returns for Green, Al Horford and Jrue Holiday gave Golden State the largest projected gain (**+0.52**). Boston barely broke even (**+0.01**). Golden State would take on about **$24.5 million** in additional annual charges under the selected contract figures. Either estimate could turn negative. Trade legality and willingness remain unknown.
+
+[Pair calculations](docs/pairs.md) · [Contract sources and incentives](docs/charges.md) · [Walkthrough](docs/GUIDE.md)
+
+<details>
+<summary>See the 17 returns for Green on the chart</summary>
+
+![Golden State's estimated change on the horizontal axis and the buyer's on the vertical axis. Seventeen two-player returns clear zero for both.](docs/returns.png)
+
+</details>
+
 ## Run the app
 
 Download the repository or clone it, then open [TradeLab.html](TradeLab.html) locally in a browser. All calculations run on your device. No server, API key or Python installation is required to explore the app.
@@ -26,7 +47,7 @@ Download the repository or clone it, then open [TradeLab.html](TradeLab.html) lo
 | View | What you can do |
 |---|---|
 | **Trade lab** | Build both sides, change availability, trace redistributed minutes and inspect the break-even return. |
-| **Players** | Compare 29 destinations, set a new workload and screen returns against separate minimums for both teams. |
+| **Players** | Compare 29 destinations, set a new workload and screen one or two players against each team’s minimum gain and cost limit. |
 | **Deals** | Replay 19 historical transactions and explore two contract examples. |
 | **Backtest** | Compare forecasts with observed results and inspect the sensitivity checks. |
 
@@ -53,6 +74,8 @@ The player model led in development. The simple baseline did slightly better in 
 
 [Experiment register](docs/EXPERIMENTS.md) · [Test protocol](docs/protocol.md) · [Calibration](docs/calibration.md) · [Deadline controls](docs/placebo.md)
 
+Two further tests on the 2023–24 and 2024–25 development seasons raised forecast error. We kept the original model. See [shared game experience](docs/continuity.md), [missing opening players](docs/opening_audit.md) and [roster sensitivity](docs/opening_sensitivity.md). The [2027–28 forecast protocol](docs/prospective.md) has only been tested on synthetic inputs.
+
 ## Reproduce the study
 
 Use Python 3.13 and Node.js 24. Run from a fresh clone with an unused output directory.
@@ -67,7 +90,7 @@ python rebuild.py --portable --out build
 (cd build && node test_engine.cjs)
 ```
 
-The build verifies input hashes, reruns the forecasts, executes 37 Python tests and writes the app and a run manifest to `build/`. The Node check compares the rebuilt JavaScript calculations with Python results, including 2,025 two-team swaps. [Reproduction guide](docs/GUIDE.md) covers browser tests and the separate archive rebuild.
+The build verifies input hashes, reruns the forecasts, executes 50 Python tests and writes the app and a run manifest to `build/`. The Node check compares the rebuilt JavaScript calculations with Python results, including 2,025 one-for-one swaps, counts across 12,533 eligible pairs and detailed results for 261 sampled pairs. [Reproduction guide](docs/GUIDE.md) covers browser tests and the separate archive rebuild.
 
 ## Repository guide
 

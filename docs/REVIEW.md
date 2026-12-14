@@ -16,3 +16,14 @@
 **Verdict** — The identified issues were addressed for the private historical application. The review does not establish causal trade value or authorize public data redistribution. Native Windows, mobile Safari and screen reader testing remain outstanding.
 
 For later changes, run `/ponytail-review` locally against the diff, review the connected code, describe each reproducible failure and retest fixes. The [pull request checklist](../.github/pull_request_template.md) records this step. No third-party reviewer account has access.
+
+## Third private build · Ponytail review
+
+| Finding | Resolution and check |
+|---|---|
+| Changing the opening roster could replace a removed player and reuse his workload. | Announce the substitution, reset minutes and label candidates. Browser coverage switches sources and checks the new selection. |
+| A sort test could pass while the leading offer never changed. | Check the distinct leading Boston packages for each ranking rule. |
+| Opening estimates and refits could drift from the original inputs. | Verify retained predictions and the ordered draw digest before export. |
+| Alternate date spellings, blank positions and a seal crossing midnight could undermine the future test. | Require canonical dates, explicit positions and a valid seal window. Synthetic tests also reject an opener on the seal date. |
+
+Independent reconstruction of prior shared use and the ridge solve agreed within 0.000007 points per 100 across 90 team estimates. The [pair audit](pairs.md) checks counts, five leaders and 261 sampled packages against a separate Python implementation. These checks address implementation accuracy only.

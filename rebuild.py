@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parent
 NBA = Path.home() / 'Documents/GitHub/nba-match-predictor/data'
 WINDOWS = Path.home() / 'Documents/GitHub/nba-draft-success/data/private/.source-player-windows.csv'
 DIGESTS = {
+    'data/charges.csv':'0caefe321a1ac07b3243843ca001d74c14e9ad7eb4f62f45a299b518bd63b1e1',
+    'data/opening_audit.csv':'ef90fcb85ec1008b7014413536da4d9fcd3b764ac178cfc37b29091e18c825a7',
     'results/draft.csv':'baf50bcb5c338247170db386efed69db3d2f895fda90622a890a25295c3557f5',
     'results/playoffs_metrics.csv':'fc9979f6f168998f167af3094426acb3244e7dbaf213756f6e862460a2884361',
     'data/roster_evidence.csv':'fe10b3a6ddb8c38908314605d12bdcce41522c0474181c117ac15a8003a2039a',
@@ -115,7 +117,8 @@ def main():
     patterns = ('src/*.py', 'tests/*.py', 'tests/*.cjs', 'web/*.js', 'web/*.css', 'web/*.html',
                 'requirements*.txt', 'docs/METHODOLOGY.md', 'docs/protocol.md', 'docs/fit_study.md',
                 'docs/placebo.md', 'data/roster_additions.csv', 'data/roster_evidence.csv',
-                'data/trades.csv', 'data/boxes_manifest.csv')
+                'docs/continuity.md', 'docs/prospective.md', 'docs/opening_sensitivity.md',
+                'data/opening_audit.csv', 'data/charges.csv', 'data/trades.csv', 'data/boxes_manifest.csv')
     for pattern in patterns:
         for src in sorted(ROOT.glob(pattern)):
             name = src.relative_to(ROOT).as_posix() if pattern.startswith('data/') else src.name
@@ -183,6 +186,11 @@ def main():
     run('roster_evidence.py')
     run('adjusted.py')
     run('verify_returns.py')
+    run('verify_pairs.py')
+    run('opening_audit.py', *(['--history', str(history)] if args.diagnostics else []))
+    run('opening_sensitivity.py')
+    run('continuity.py')
+    run('-m', 'unittest', 'continuity', 'test_prospective')
     run('-m','unittest','gafford','fit_study','placebo','test_calibration','test_roster_evidence','test_adjusted')
     run('-m', 'unittest', 'finance', 'healthy', 'test_packages')
     if args.diagnostics:

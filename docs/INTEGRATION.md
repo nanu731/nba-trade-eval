@@ -33,3 +33,7 @@ The interface review prioritized clear comparisons, evidence close to the decisi
 ## GitHub import
 
 The historical hashes above describe earlier private builds. The Ponytail fixes changed the app to SHA-256 `405c88a7376c516c885ff12520b80384ef70d386a945324fcdb67f6663473666`. The current entry point is [rebuild.py](../rebuild.py). For the optional portfolio preview use `python build/stage_site.py` after the portable build. The previous live site remains unchanged.
+
+## Third private build
+
+The diagnostics rebuild reproduced TradeLab.html with SHA-256 `b881d13d54831a89ee232e0d55df4f07e631141bea83ea5907edec7582756533`. The cached Astro preview built 15 pages and checked nine project pages, both listings, inline script and style hashes and 13,889 assets. The staged project page SHA-256 was `50a4731acdafebbccff4a2988940356fb4e644b089be1d74dbdcd446aa7b404a`. Playwright exercised standalone and staged versions at 320, 375, 768 and 1280 CSS pixels. No live site changes.

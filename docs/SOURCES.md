@@ -72,3 +72,7 @@ Before admission log exact URL, provider, data vintage, retrieval UTC, earliest 
 - The calibration, fit and placebo studies use the existing box panel and frozen intervention list. Hashes, cutoffs and seeds are in the study records listed in EXPERIMENTS.md. The portable run reads the panel and two frozen tables, results/draft.csv and results/playoffs_metrics.csv. The full run independently regenerates both tables and checks the same SHA-256 values. No new paid data or external service is required.
 
 The first cache inventory, data/boxes_qa_discovery.json, records 121 out-of-scope records. The frozen run reads only the 6,150 admitted summaries and writes data/boxes_qa.json. The portable run writes only the verified panel hashes to its temporary QA file. The manifest and panel hashes are identical across these modes.
+
+## Additional historical checks
+
+[Annual charges](charges.md) documents the contract selection, source links, incentive sensitivity and missing amounts. [Opening audit](opening_audit.md) records pregame report coverage, prior-player matching and the conflicting waiver. The portable build pins both processed ledgers by SHA-256. The archive build can repeat the report extraction. No report text or medical detail is required in the portable build.

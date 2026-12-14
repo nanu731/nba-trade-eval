@@ -109,11 +109,11 @@ for(const [c,id,mp] of [['NY',3062679,null],['CLE',4065733,32]]){
  assert(robust.length>0&&ok.length>robust.length);
  for(const s of swaps){
   const buyer=adjusted.teams[s.team].players;
-  const after=rate(s.team,[...buyer.filter(q=>q.id!==s.q.id),p],lock);
+  const after=rate(s.team,[...buyer.filter(q=>q.id!==s.players[0].id),p],lock);
   if(mp)near(after.players.at(-1).mp,mp);
   near(s.away,after.net-adjusted.teams[s.team].net);
-  near(s.home,rate(c,[...source.filter(q=>q.id!==id),s.q]).net-adjusted.teams[c].net);
-  const eligible=s.q.minutes>0&&s.away>=-2&&s.home>=-2;
+  near(s.home,rate(c,[...source.filter(q=>q.id!==id),s.players[0]]).net-adjusted.teams[c].net);
+  const eligible=s.players[0].minutes>0&&s.away>=-2&&s.home>=-2;
   assert.equal(ok.includes(s),eligible);
   assert.equal(robust.includes(s),eligible&&s.homeRange[0]>=-2&&s.awayRange[0]>=-2);
   for(const r of [s.homeRange,s.awayRange])assert(r[0]<=r[1]);
@@ -139,7 +139,7 @@ for(const r of examples.records){
  const swaps=ctx.allSwaps(r.source,p,lock).filter(s=>s.known);
  assert.equal(swaps.length,Object.keys(r.swaps).length);
  for(const s of swaps){
-  const row=r.swaps[s.q.id];
+  const row=r.swaps[s.players[0].id];
   assert.equal(s.team,row.team);
   checkTriple(row.home,s.home,s.homeRange);
   checkTriple(row.away,s.away,s.awayRange);
@@ -147,7 +147,7 @@ for(const r of examples.records){
  }
  for(const strict of [false,true]){
   const hits=ctx.qualify(swaps,0,0,strict);
-  assert.deepEqual(Array.from(hits,s=>s.q.id).sort(),(strict?r.strict:r.passing).sort());
+  assert.deepEqual(Array.from(hits,s=>s.players[0].id).sort(),(strict?r.strict:r.passing).sort());
  }
 }
 console.log('PASS',returnChecks,'independent two-team comparisons and',examples.records.length*29,'additions with refit ranges');
@@ -163,3 +163,85 @@ for(const patch of [{homeRange:[.49999,1]},{awayRange:[-.25001,1]}]){
  assert(qualifies(patch,false));assert(!qualifies(patch));
 }
 console.log('PASS unequal minimums, exact endpoints and missing history');
+
+const pairs=JSON.parse(fs.readFileSync('results/pairs.json','utf8'));
+let checkedPairs=0;
+for(const r of pairs.records){
+ const p=adjusted.teams[r.source].players.find(q=>q.id===r.pid);
+ const offers=ctx.allSwaps(r.source,p,r.mp?{id:r.pid,mp:r.mp}:null,2);
+ assert.equal(offers.length,r.total);
+ const eligible=offers.filter(s=>s.known);
+ assert.equal(eligible.length,r.eligible);
+ const pass=ctx.qualify(offers,0,0);
+ assert.equal(pass.length,r.passing);
+ assert.equal(ctx.qualify(offers,0,0,true).length,r.strict);
+ const index=new Map();
+ for(const s of eligible){
+  const [a,b]=s.players;
+  assert(a.id<b.id&&s.team!==r.source);
+  assert(s.players.every(q=>adjusted.teams[s.team].players.includes(q)&&q.minutes>0));
+  index.set(a.id+'-'+b.id,s);
+ }
+ assert.equal(index.size,r.eligible);
+ for(const entry of [...r.samples,...r.top]){
+  const s=index.get(entry.ids.join('-'));
+  assert.equal(s.team,entry.team);
+  for(const key of ['home','away']){
+   near(s[key],entry[key][0]);
+   near(s[key+'Range'][0],entry[key][1]);near(s[key+'Range'][1],entry[key][2]);
+  }
+ }
+ r.top.forEach((entry,i)=>assert.equal(index.get(entry.ids.join('-')),pass[i]));
+ checkedPairs+=eligible.length;
+}
+assert.throws(()=>ctx.allSwaps('NY',adjusted.teams.NY.players[0],null,3));
+console.log('PASS',checkedPairs,'eligible pairs, 261 sampled returns, qualifying counts and top rankings');
+
+const costs=(out,inc)=>ctx.exchangeCost(archive.charges,out,inc);
+assert.equal(Object.keys(archive.charges).length,86);
+assert.equal(costs([3062679],[4066648]).delta,2780741);
+assert.equal(costs([6589],[3213,3995]).delta,24540278);
+assert.equal(costs([6589],[3213,-1]).delta,null);
+assert.equal(costs([],[]).delta,0);
+let totalUSD=0;
+for(const d of archive.packages){
+ let net=0;
+ for(const {team} of d.teams){
+  const list=field=>d.players.filter(p=>p[field]===team).map(p=>p.pid);
+  const {sent,delta}=costs(list('src'),list('dst'));
+  assert(Number.isSafeInteger(delta));
+  net+=delta;totalUSD+=sent;
+  if(team==='NY'&&d.id==='bogdanovic')assert.equal(delta,3354006);
+  if(team==='DAL'&&d.id==='gafford')assert.equal(delta,355980);
+ }
+ assert.equal(net,0);
+}
+assert.equal(totalUSD,365051637);
+console.log('PASS annual charge accounting, missing values and all recorded transfers');
+
+const expectedOpen=JSON.parse(fs.readFileSync('results/opening_sensitivity.json','utf8'));
+for(const year of ['2023','2024']){
+ const orig=archive.snapshots[year],before=JSON.stringify(orig);
+ const expanded=ctx.DATA=ctx.expandOpening(orig,archive.openings[year]);
+ const clubs=Object.values(expanded.teams);
+ const mean=clubs.reduce((s,c)=>s+ctx.points(rotation(c.players)),0)/30;
+ const added=clubs.flatMap(t=>t.players.filter(p=>p.candidate));
+ assert.equal(added.length,year==='2023'?44:49);
+ assert(!added.some(p=>p.id===3136485&&year==='2023'));
+ assert.equal(new Set(clubs.flatMap(t=>t.players.map(p=>p.id))).size,Object.keys(expanded.draws).length);
+ for(const [code,t] of Object.entries(expanded.teams)){
+  near(ctx.points(rotation(t.players))-mean,expectedOpen.changes[year].net[code]);
+  near(t.net,expectedOpen.changes[year].net[code]);
+  const team=rate(code,t.players);
+  interval(team,team).forEach(v=>near(v,0));
+ }
+ assert.equal(JSON.stringify(orig),before);
+}
+console.log('PASS independent opening calculations for 60 team-seasons and 93 restored candidates');
+for(const [change,a,b,pass] of [
+ [null,'any','any',true],[null,'any','0',false],[undefined,'1000000','any',false],
+ [0,'0','0',true],[1,'0','any',false],[-1,'any','0',false],
+ [1000000,'1000000','0',true],[-1000001,'0','1000000',false],
+ [24540278,'25000000','0',true],[24540278,'10000000','0',false]
+])assert.equal(ctx.withinBudget(change,a,b),pass);
+console.log('PASS two-sided cost limits, exact dollar boundaries and unknown amounts');

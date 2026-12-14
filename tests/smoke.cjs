@@ -26,6 +26,9 @@ async function smoke(page,url,widths=[320,375,768,1280]){
    check(await val('delta0')==='+1.39'&&await val('delta1')==='−1.29','default projections');
    check(await count('#scores tbody tr')===30&&!(await val('scores')).includes('undefined'),'backtest labels');
    check(await count('#market tbody tr')===29,'destinations');
+   await page.locator('#costPanel summary').click();
+   check((await val('costTitle')).includes('3,354,006')&&await count('#costResult a')===6,'default costs');
+   await clean('cost');await page.locator('#costPanel summary').click();
    await page.locator('#explain summary').click();
    check(await count('#breakEven tbody tr')===2&&await count('#parts tbody tr')===4,'break-even');
    await clean('explanation');
@@ -54,15 +57,40 @@ async function smoke(page,url,widths=[320,375,768,1280]){
    await page.locator('#league summary').click();
    await page.waitForSelector('#matches button');
    check(await count('#matches button')===1,'Hart at zero');
+   await select('budget','0');check(await count('#matches button')===0,'no added cost');
+   await select('budget','5000000');check((await val('matches')).includes('2,780,741'),'verified price');
+   await select('budget','any');
    await click('stress');check(await count('#matches button')===0,'strict at zero');
    await select('homeMin','-2');await select('awayMin','-2');
-   const strict=await count('#matches button');
-   await click('stress');check(strict>0&&await count('#matches button')>strict,'both minimums');
+   const strict=parseInt((await val('matchCount')).replaceAll(',',''));
+   await click('stress');check(strict>0&&parseInt((await val('matchCount')).replaceAll(',',''))>strict,'both minimums');
    await clean('league search');
+   await click('next');check((await val('pageNumber')).startsWith('31'),'next page');
+   await click('prev');check((await val('pageNumber')).startsWith('1–'),'previous page');
+   await select('homeMin','0');await select('awayMin','0');await select('packageSize','2');
+   check(await count('#matches button')===0,'Hart pairs');
+   await select('origin','GS');await select('target','6589');
+   check(await count('#matches button')===17&&await count('#scatter canvas')===1,'Green pairs');
+   await page.locator('#scatter button').click();
+   check((await val('scatter')).includes('Show full range'),'zoom to matches');
+   await page.locator('#scatter button').click();
+   await select('partner','BOS');
+   await select('budget','10000000');await select('buyerBudget','0');
+   check(!(await val('matches')).includes('24,540,278')&&(await val('matches')).includes('6,535,714'),'two-sided budgets');
+   await select('budget','any');await select('buyerBudget','any');
+   check(await page.locator('#matches tbody tr').evaluateAll(rows=>rows.length>0&&rows.every(r=>r.cells[1].textContent==='BOS')),'partner filter');
+   for(const [order,names] of [['both','Jrue Holiday + Kristaps Porzingis'],['away','Jrue Holiday + Jaylen Brown'],['home','Al Horford + Jrue Holiday']]){
+     await select('sortOffers',order);
+     check(await page.locator('#matches button').first().textContent()===names,'ranking '+order);
+   }
+   await click('stress');check(await count('#matches button')===0,'pair strict');await click('stress');
+   check((await val('matches')).includes('24,540,278'),'Green pair charges');
+   await clean('two-player packages');
    const offer=page.locator('#matches tbody tr').first();
    const values=await offer.locator('td span').allTextContents();
    await offer.locator('button').click();
    check(await val('delta0')===values[0]&&await val('delta1')===values[1],'league parity');
+   check((await val('costTitle')).includes('24,540,278')&&await count('.sheet input:checked')===3,'opened pair');
    await click('scoutTab');await page.locator('#league summary').click();
    await select('origin','CLE');await select('target','4065733');
    await select('workload','32');
@@ -82,12 +110,14 @@ async function smoke(page,url,widths=[320,375,768,1280]){
    check(old!==await val('pick'),'pick slider');
    check(await count('#package option')===19,'deal count');
    await clean('terms');
+   await page.locator('#dealCost summary').click();
+   check((await val('dealPrices')).includes('3,354,006'),'archived charges');
    await select('package','gafford');await page.locator('#gafford summary').click();
    check((await val('capTotal')).includes('14,903,700'),'exercise');
    await select('optionHolmes','decline');
    check((await val('capTotal')).includes('27,780,480'),'decline');await clean('options');
    await click('testTab');
-   for(const key of ['calibration','fitCheck','placebos'])await page.locator('#'+key+' summary').click();
+   for(const key of ['calibration','fitCheck','placebos','continuity','openingCheck'])await page.locator('#'+key+' summary').click();
    check((await val('calResult')).includes('76.7%')&&(await val('fitResult')).includes('4.3574')
       &&(await val('placeboText')).includes('137 of 2,000'),'evidence');
    await page.locator('#test summary').last().click();
@@ -98,6 +128,19 @@ async function smoke(page,url,widths=[320,375,768,1280]){
      await click('labTab');
      for(const key of ['2022','2023','2024','2025','deadline']){
        await select('snapshot',key);await clean('snapshot '+key);
+       if(['2023','2024'].includes(key)){
+         await select('rosterMode','adjusted');check((await val('caution')).includes('possible roster members'),'opening candidates');
+         await select('team0',key==='2023'?'CHI':'ATL');
+         check((await val('sheets')).includes('Pregame candidate'),'opening roster');
+         if(key==='2023'){
+          await click('scoutTab');await select('origin','GS');await select('target','6589');await select('workload','32');
+          check((await page.locator('#target option:checked').innerText()).includes('Pregame candidate'),'candidate disclosure');
+          await select('rosterMode','original');
+          check((await val('playerChange')).includes('Draymond Green')&&await page.locator('#workload').inputValue()==='auto','roster identity');
+          await click('labTab');
+         }
+         await select('rosterMode','original');check(!(await val('sheets')).includes('Pregame candidate'),'back to opening');
+       }
        await click('scoutTab');await clean('player '+key);await click('labTab');
      }
      await select('rosterMode','original');await select('preset','0');

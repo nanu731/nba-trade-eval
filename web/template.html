@@ -36,6 +36,7 @@
 <details id="explain"><summary>What drives the change?</summary>
 <div class="grid"><div id="parts"></div><div><p>Incoming players add their projected minutes × impact ÷ 48. Outgoing players remove their previous contribution. Everyone who stays gains or loses minutes.</p><p>These three changes add up to the net change before rounding. A departing player with negative estimated impact can raise the team projection.</p></div></div><p id="exposure"></p><div id="breakEven"></div>
 </details>
+<details id="costPanel" hidden><summary id="costTitle">Annual charges</summary><div id="costResult" class="cost"></div></details>
 <div hidden id="override"><span id="overrideText"></span> <button id="clearLock">Use projected minutes</button></div>
 <div class="row bar">
 <div class="tabs"><button id="buildTab" aria-pressed="true">Build deal</button><button id="minutesTab" aria-pressed="false">Minute changes</button></div>
@@ -64,17 +65,32 @@
 <p>Compare 29 teams at full availability, before a return.</p>
 <div class="actions"><label>Current team<select id="origin" class="control"></select></label><label>Player<select id="target" class="control"></select></label>
 <label>New minutes<select id="workload" class="control"><option value="auto">Projected</option></select></label></div>
+<p id="playerChange" role="status"></p>
 <div id="loss" aria-live="polite"></div>
 <p id="noPrior" role="status"></p>
-<details id="league"><summary>Find returns across all 29 teams</summary>
-<p>Choose how much each team needs to gain per 100 possessions. A negative minimum allows a loss. Limits use unrounded values, so a displayed 0.00 can fall just below zero. Results rank one-for-one swaps by the original team’s gain. Availability resets to full when you open a swap.</p>
-<div class="actions" id="criteria">
+<details id="league"><summary id="searchTitle">Find returns</summary>
+<p>Choose a return and the smallest gain each team will accept per 100 possessions. A negative minimum allows a loss. Filters use unrounded values.</p>
+<div id="criteria">
+<div class="actions">
+<label>Return<select id="packageSize" class="control"><option value="1">One player</option><option value="2">Two players</option></select></label>
+<label>From<select id="partner" class="control"></select></label>
 <label><span id="homeLabel">Seller minimum</span><select id="homeMin" class="control"></select></label>
 <label>Buyer minimum<select id="awayMin" class="control"></select></label>
+<label>Rank by<select class="control" id="sortOffers"><option value="home">Seller gain</option><option value="away">Buyer gain</option><option value="both">Smaller gain</option></select></label>
+</div>
+<div class="actions" id="costLimits">
+<label id="priceLabel">Seller cost limit<select class="control" id="budget"></select></label>
+<label>Buyer cost limit<select class="control" id="buyerBudget"></select></label>
+</div>
 <label class="check"><input type="checkbox" id="stress">Require the lower end of each range to clear its minimum</label>
-</div><div role="status"><p id="matchCount"></p><p id="matchSummary"></p></div>
-<div id="matches"></div>
-<p class="note">Each range shows the middle 80% of 200 refits using different weights for past weeks. Neither range measures trade success odds. The search excludes players without prior minutes. It does not check salaries, legal eligibility or a team’s willingness to trade.</p>
+</div>
+<div role="status"><p id="matchCount"></p><p id="matchSummary"></p><p id="budgetNote"></p></div>
+<div id="landscape">
+<div id="scatter"></div>
+<div><div id="matches"></div>
+<div id="pages" class="row" hidden><button id="prev" class="link">Previous</button><span id="pageNumber" class="tiny"></span><button id="next" class="link">Next</button></div>
+</div></div>
+<p class="note">Each dot represents one package. Ranges show the middle 80% of 200 refits with different weights on past weeks. These are not success probabilities. Selecting a return restores full availability. Roster limits, salary matching, picks and team willingness remain unverified.</p>
 </details>
 <details id="production"><summary>Individual scoring and assists</summary><p id="playerNote"></p><div id="profile"></div></details>
 <div class="grid scouting">
@@ -90,6 +106,7 @@
 <p>Inspect all 19 recorded transactions, including multi-team deals and picks.</p></div>
 <label>Deal <select class="control" id="package"></select></label>
 <div id="historyResult"></div>
+<details id="dealCost" hidden><summary>Annual charges by team</summary><div id="dealPrices" class="cost"></div></details>
 <details id="gafford" hidden><summary>Dallas and Washington · Contract options</summary>
 <p id="gaffordNote"></p><label>Holmes in 2024–25 <select class="control" id="optionHolmes"><option value="exercise">Exercise option</option><option value="decline">Decline option</option></select></label>
 <p id="capTotal" role="status"></p><div id="gaffordTable"></div>
@@ -107,6 +124,9 @@ __EXTRAS__
 <div id="calTable"></div><p id="calResult"></p>
 <p>These two development seasons cannot establish reliable coverage. This test concerns observable team ratings. The ranges around a hypothetical trade use a different calculation.</p></details>
 <details id="fitCheck"><summary>Did passing and shooting help predict team fit?</summary><p id="fitResult"></p><p>The model used individual assist and three-point attempt rates from different teammates. Those rates cannot show who shared the court or created a shot for whom.</p></details>
+<details id="continuity"><summary>Does playing together help the forecast?</summary><p id="continuityText"></p></details>
+<details id="openingCheck"><summary>Who might be missing from opening rosters?</summary><p id="openingText"></p>
+<p>Only 53 of 90 development team openers had report coverage. Names on a report can be stale. Both rosters condition on opening information gathered after October 1. The original evaluation stays fixed.</p></details>
 <h2>After the 2024 deadline</h2><p>February 9 through April 14, including all 46 recorded player moves before waivers.</p>
 <div id="metrics" class="grid"></div><p id="verdict"></p>
 <details id="placebos"><summary>How much depends on the specific deals?</summary><p id="placeboText"></p><p>Each omission removes those teams from scoring, leaving other forecasts fixed. The checks are descriptive. They cannot establish a causal effect or the odds of a successful trade.</p></details>
@@ -130,6 +150,7 @@ __ENGINE__
 __APP__
 __PANELS__
 __COMPARISON__
+__CHARGES__
 start();
 })();
 </script>

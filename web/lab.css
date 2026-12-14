@@ -191,3 +191,44 @@ main,.wrap{padding:0 14px}.wrap{flex-direction:column;align-items:flex-start;gap
  #parts .scrolling{margin-top:2px}
  #gafford label{flex-wrap:wrap}
 }
+
+#landscape{display:grid;grid-template-columns:minmax(250px,36%) minmax(0,1fr);gap:26px;align-items:start}
+#scatter canvas{width:100%;max-width:390px;display:block;margin:0 auto}
+#scatter p{padding:0 8px;text-align:center;margin:0 auto}
+#matches button{white-space:normal;line-height:1.3}
+#pages button:disabled{color:var(--muted);cursor:default;text-decoration:none}
+#pages{margin:4px 0}
+#partner{max-width:100%}
+#criteria .actions label{min-width:125px}
+@media(max-width:860px){
+ #landscape{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+ #landscape>div{min-width:0}
+ #scatter canvas{max-width:310px}
+ #criteria .actions label{min-width:100%}
+}
+@media(max-width:480px){
+ #matches td,#matches th{padding:6px 3px}
+ #matches th{font-size:9px}
+ #matches button{font-size:14px;overflow-wrap:anywhere}
+}
+.cost td:last-child{white-space:normal;max-width:32ch}
+.cost td:nth-child(2){white-space:nowrap}
+#budgetNote{font-size:15px}
+#scatter{text-align:center}
+#criteria .check{margin-top:6px}
+@media(max-width:680px){
+ #costTitle{font-size:18px}
+}
+
+@media(min-width:861px){
+ #criteria{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 20px}
+ #criteria>.actions:first-child{grid-column:1/-1}
+ #scout #criteria .actions{margin:0}
+ #criteria .check{max-width:360px;line-height:1.25}
+}
+#matchCount{margin-bottom:3px}
+#matchSummary,#budgetNote{margin:3px 0}
+#landscape{margin-top:16px}
+#costPanel{margin:0 0 12px;border-top:none;padding:0}
+#costPanel summary{font-size:19px}
+#costPanel .cost{margin-bottom:22px}

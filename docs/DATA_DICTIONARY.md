@@ -76,3 +76,8 @@ Within each snapshot a player's optional line is [normalized minutes, points, as
 | data/gafford.json | Contract ledger and annual dollar differences by option branch for Dallas and Washington. Future totals exclude the transaction season. Unknown payroll, rights and pick values remain unverified. |
 
 The independent example ledger in results/returns.json uses one record per player and destination workload. Each retention, destination, home and away triple stores the point estimate and the lower and upper refit endpoints, in that order, per 100 possessions. The passing and strict arrays contain eligible return IDs at zero minimums. The file records hashes, cutoff, environment and seed. No later team outcomes enter this calculation.
+
+## Dated comparisons
+
+- [charges.csv](../data/charges.csv) has one row per covered player. Join on pid. Name, whole USD annual cap charge, URL and note describe the selected 2023–24 contract. A missing row means unknown. [Definitions](charges.md)
+- [opening_audit.csv](../data/opening_audit.csv) has one row per team, opening game and matched prior player. Season is the starting year. Date and prior_date are game dates. Report and scheduled tip times are UTC. Review separates 93 candidate assignments from one conflict. A player may recur in another season. [Matching rules](opening_audit.md)

@@ -55,3 +55,9 @@ The 39 documented changes address known membership errors in one snapshot. The 5
 The search examines hundreds of alternatives. The best-looking one can reflect noise. For example, only one of 505 eligible single-player returns for Josh Hart cleared both zero minimums on February 7 under the adjusted assumptions. The Knicks and Lakers changes for Rui Hachimura were +0.03 and +0.07. Both refit ranges spanned zero. None passed the lower-bound screen. Neither the single result nor the empty stricter list establishes an acceptable offer. Unknown salaries, picks, competition and alternative deals matter.
 
 See verification.md. Earlier errors did not reliably deliver 80% season coverage. The Utah-related omissions overlap, so two sign changes are not independent evidence. The 4,000 pre-period control scores were checked from their ledgers. Their assignments were not independently regenerated. Future claims require newly observed outcomes and precommitted input vintages.
+
+## Interpreting the return search
+
+Screening thousands of packages can select fragile gains. The refit ranges do not adjust for searching across offers. No pair in the [three worked cases](pairs.md) cleared zero at both lower endpoints. Only 86 of 525 adjusted players have [annual charges](charges.md). A cost limit changes which offers can be considered. The estimate excludes remaining cash, transaction adjustments and team payroll rules.
+
+[Pregame reports](opening_audit.md) cover 53 of 90 development openers and postdate the October 1 basketball cutoff. [Shared game workload](continuity.md) cannot establish who played together on the floor. Neither study supplies an unseen forecast. The [next evaluation](prospective.md) needs contemporaneous roster captures and independent timestamp evidence.

@@ -22,3 +22,5 @@ node_modules/
 !/data/playoffs_metrics.csv
 *.log
 *.zip
+!/data/charges.csv
+!/data/opening_audit.csv
