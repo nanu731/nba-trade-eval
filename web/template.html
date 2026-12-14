@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trade Lab · NSL Analytics</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><div class="wrap">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="m6 26 20-20M6 6l20 20M2 14Q14 14 14 2M18 30Q18 18 30 18"/></svg>NSL Analytics</div>
+<nav aria-label="Views">
+<button id="labTab" aria-pressed="true">Trade lab</button>
+<button id="scoutTab" aria-pressed="false">Players</button>
+<button id="historyTab" aria-pressed="false">Deals</button>
+<button id="testTab" aria-pressed="false">Backtest</button>
+</nav>
+</div></header>
+<main id="main" tabindex="-1">
+<noscript>Enable JavaScript to compare the historical rotations offline.</noscript>
+<div class="row context" id="context">
+<label>Roster snapshot <select id="snapshot" class="control"><option value="deadline">Feb 7, 2024 · Deadline</option>
+<option value="2025">2025–26 · Opening</option><option value="2024">2024–25 · Opening</option><option value="2023">2023–24 · Opening</option><option value="2022">2022–23 · Opening</option></select></label>
+<label id="modeLabel">Roster basis <select class="control" id="rosterMode"><option value="adjusted">Dated adjustments</option><option value="original">Original replay</option></select></label>
+<span class="tiny" id="window"></span></div>
+<div id="rosterNotice" role="status"></div>
+<section id="lab">
+<div class="row intro"><div><h1>Trade lab</h1>
+<p>How would a trade change each team’s point differential per 100 possessions?</p></div>
+<div class="actions"><select id="preset" class="control" aria-label="Trade preset"></select><button class="control" id="reset">Reset</button></div></div>
+<div class="grid" id="cards"></div>
+<div class="sr" id="announce" aria-live="polite" aria-atomic="true"></div>
+<p role="alert" hidden id="warning"></p>
+<p class="note" id="caution"></p>
+<details id="explain"><summary>What drives the change?</summary>
+<div class="grid"><div id="parts"></div><div><p>Incoming players add their projected minutes × impact ÷ 48. Outgoing players remove their previous contribution. Everyone who stays gains or loses minutes.</p><p>These three changes add up to the net change before rounding. A departing player with negative estimated impact can raise the team projection.</p></div></div><p id="exposure"></p><div id="breakEven"></div>
+</details>
+<div hidden id="override"><span id="overrideText"></span> <button id="clearLock">Use projected minutes</button></div>
+<div class="row bar">
+<div class="tabs"><button id="buildTab" aria-pressed="true">Build deal</button><button id="minutesTab" aria-pressed="false">Minute changes</button></div>
+<p class="hint" id="hint"></p>
+</div>
+<div id="ticker" hidden><button id="jump"></button></div>
+<div class="grid" id="sheets"></div>
+<details id="follow"><summary>Link a second trade</summary>
+<p>Swap a remaining original player with a third team. If the follow-up falls through, use the first deal alone. Set the share of remaining possessions played before the second trade.</p>
+<div id="linkbar" class="actions">
+<label>Team<select class="control" id="from"></select></label>
+<label>Sends<select class="control" id="out"></select></label>
+<label>Partner<select class="control" id="third"></select></label>
+<label>Returns<select class="control" id="inc"></select></label>
+</div><label>Delay <input id="delay" type="range" min="0" max="100" step="5" value="0"><output id="wait" for="delay"></output></label>
+<div id="scenarios" role="status"></div><p>The combined estimate weights both rotations by time in use. The second step adds the difference from the first deal alone. No payroll savings or legal clearance assumed.</p></details>
+<details class="std-disclosure"><summary>Method</summary>
+<p id="method"></p>
+<p>Everyone on the selected roster starts available. A date next to a name flags a last listing before January 10, 2024. Verify that player’s status before relying on this scenario. Select Active to remove a player from both rotations, even after a trade. Each rotation splits 240 minutes by recent workload, capped at 48 per player. MPG estimates minutes when used, with a 12-minute prior. This can overstate bench minutes. Impact measures a player’s association with scoring margin after adjusting for teammates and opponents. A dash for impact means no prior minutes. Those players get zero impact in every refit, making their uncertainty look too small.</p>
+<p>Each range contains the middle 80% of 200 refits that vary the weight of historical weeks. Both sides use the same draws and fixed minutes. The range misses uncertainty from playing time, health, role changes and future performance. It cannot give the odds a trade succeeds.</p>
+<p>All comparisons use reconstructed ESPN box scores. These hypothetical rotations ignore salary matching, roster limits and legal restrictions. Player value depends on displaced minutes in this model. Tactical fit remains unproven. The alternative outcome is unobserved.</p>
+</details>
+</section>
+<section id="scout" hidden>
+<h1>Player destinations</h1>
+<p>Compare 29 teams at full availability, before a return.</p>
+<div class="actions"><label>Current team<select id="origin" class="control"></select></label><label>Player<select id="target" class="control"></select></label>
+<label>New minutes<select id="workload" class="control"><option value="auto">Projected</option></select></label></div>
+<div id="loss" aria-live="polite"></div>
+<p id="noPrior" role="status"></p>
+<details id="league"><summary>Find returns across all 29 teams</summary>
+<p>Choose how much each team needs to gain per 100 possessions. A negative minimum allows a loss. Limits use unrounded values, so a displayed 0.00 can fall just below zero. Results rank one-for-one swaps by the original team’s gain. Availability resets to full when you open a swap.</p>
+<div class="actions" id="criteria">
+<label><span id="homeLabel">Seller minimum</span><select id="homeMin" class="control"></select></label>
+<label>Buyer minimum<select id="awayMin" class="control"></select></label>
+<label class="check"><input type="checkbox" id="stress">Require the lower end of each range to clear its minimum</label>
+</div><div role="status"><p id="matchCount"></p><p id="matchSummary"></p></div>
+<div id="matches"></div>
+<p class="note">Each range shows the middle 80% of 200 refits using different weights for past weeks. Neither range measures trade success odds. The search excludes players without prior minutes. It does not check salaries, legal eligibility or a team’s willingness to trade.</p>
+</details>
+<details id="production"><summary>Individual scoring and assists</summary><p id="playerNote"></p><div id="profile"></div></details>
+<div class="grid scouting">
+<div><h2>Destination gain</h2><p>Choose a team to test a return.</p><div id="market"></div></div>
+<div><h2 id="buyer"></h2><p id="threshold" aria-live="polite"></p><div id="offers"></div></div>
+</div>
+<p class="note">Each swap replaces one player on both rosters. A higher number helps the named team. Gains, retention losses and full trade changes overlap and should never be added. No salary, pick, legality or willingness-to-pay assumptions enter this list.</p>
+</section>
+<details id="rosterAudit"><summary>Roster evidence · February 2024</summary>
+<p id="rosterNote"></p><p>Only documented exits, transfers and additions through February 6 change the roster. A missing box score alone never removes a player. The adjusted view recalculates projected minutes and the original team blend. Deals and Backtest always use the frozen replay.</p><div id="ledger"></div></details>
+<section id="history" hidden>
+<div class="intro"><div class="eyebrow">February 7–8, 2024</div><h1>Deadline deals</h1>
+<p>Inspect all 19 recorded transactions, including multi-team deals and picks.</p></div>
+<label>Deal <select class="control" id="package"></select></label>
+<div id="historyResult"></div>
+<details id="gafford" hidden><summary>Dallas and Washington · Contract options</summary>
+<p id="gaffordNote"></p><label>Holmes in 2024–25 <select class="control" id="optionHolmes"><option value="exercise">Exercise option</option><option value="decline">Decline option</option></select></label>
+<p id="capTotal" role="status"></p><div id="gaffordTable"></div>
+<p>Changes compare the annual cap charges of the exchanged contracts. The 2024 first-round pick went through Dallas to Washington. Oklahoma City received 2028 swap rights. No pick value is included.</p><p id="gaffordSources"></p></details>
+<details id="terms"><summary>Knicks and Pistons · Contracts and draft picks</summary>
+__EXTRAS__
+</section>
+<section id="test" hidden>
+<div class="intro"><div class="eyebrow">Historical evaluation</div><h1>Forecast backtest</h1>
+<p>How closely did the model predict team net ratings? Smaller root mean squared errors (RMSE) are better.</p></div>
+<h2>One regular season</h2><p id="seasonVerdict"></p><div id="seasonMetrics"></div>
+<p class="note">Development covers 90 team seasons from 2022–23 through 2024–25. The final check covers 30 in 2025–26. Earlier work had seen individual statistics from that season. Each roster uses names from its first game. This can omit inactive players.</p>
+<details id="calibration"><summary>How often did the range cover the actual rating?</summary>
+<p>We used earlier errors to set a range around each team’s forecast, targeting 80% coverage. The table counts how often the actual season rating landed inside and shows the average full width per 100 possessions.</p>
+<div id="calTable"></div><p id="calResult"></p>
+<p>These two development seasons cannot establish reliable coverage. This test concerns observable team ratings. The ranges around a hypothetical trade use a different calculation.</p></details>
+<details id="fitCheck"><summary>Did passing and shooting help predict team fit?</summary><p id="fitResult"></p><p>The model used individual assist and three-point attempt rates from different teammates. Those rates cannot show who shared the court or created a shot for whom.</p></details>
+<h2>After the 2024 deadline</h2><p>February 9 through April 14, including all 46 recorded player moves before waivers.</p>
+<div id="metrics" class="grid"></div><p id="verdict"></p>
+<details id="placebos"><summary>How much depends on the specific deals?</summary><p id="placeboText"></p><p>Each omission removes those teams from scoring, leaving other forecasts fixed. The checks are descriptive. They cannot establish a causal effect or the odds of a successful trade.</p></details>
+<details><summary>Availability check</summary>
+<p>Of 922 team-games, 908 had pregame reports. Only 171 had no adverse report for any of the five players with the highest projected workloads. In just 156 of those did all five appear on the game roster. Nine teams never cleared the screen.</p>
+<p>Across the 21 qualifying teams, forecast error rose from 4.04 across all games to 7.50 in the smaller sample. Fewer games and a different mix of opponents affect that comparison. The reports cannot confirm a fully healthy rotation.</p></details>
+<div class="sheet" id="scores"></div>
+<p class="note">Each team counts equally. Error equals forecast minus actual. We observe the season that happened, so these results cannot verify what would have happened without the trades. Editing a scenario leaves this test unchanged.</p>
+<details><summary>Playoffs · First round</summary>
+<p>In the first four games of all 16 series in 2024 and 2025, adjusting for strength of schedule did slightly worse than comparing raw regular-season margins with home advantage. These errors measure points per game for 64 games. They use different units from the net ratings above.</p>
+<div id="postseason"></div><p>This is a separate team benchmark. It does not test playoff trade effects.</p></details>
+</section>
+<footer>NSL Analytics &nbsp; / &nbsp; Historical basketball research &nbsp; / &nbsp; Experimental</footer>
+</main>
+<script>
+'use strict';
+const ARCHIVE=__DATA__;
+let DATA=ARCHIVE.snapshots.deadline;
+__ENGINE__
+(()=>{
+__APP__
+__PANELS__
+__COMPARISON__
+start();
+})();
+</script>
+</body></html>

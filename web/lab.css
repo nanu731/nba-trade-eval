@@ -1,0 +1,193 @@
+:root{--cream:#f2e9ce;--green:#14532d;--line:#caba98;--sand:#d0be9e;--rust:#9c3d1e;--muted:#485944;--mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;--display:Fraunces,Georgia,serif;--body:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--green);font:17px/1.45 var(--body);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{display:block;padding:10px}
+main,.wrap{max-width:1200px;padding:0 36px;margin:auto}
+header,.card{background:var(--green);color:var(--cream)}
+.wrap,.row,.brand,nav,.team,.actions,.numbers,.tabs,.receives,label{display:flex;align-items:center;gap:12px}
+.wrap,.row{justify-content:space-between}
+.wrap{min-height:68px}
+.brand{font:600 24px var(--display);letter-spacing:-1px}
+nav{gap:28px}
+button,select,input,summary{font:inherit;cursor:pointer;color:inherit}
+button{border:0;background:none;padding:0 4px;font-weight:600}
+button,select,summary,label,input[type=range]{min-height:44px}
+button,select{touch-action:manipulation}
+nav button{font:500 15px var(--mono);padding:6px 0 4px;border-bottom:2px solid transparent}
+nav button[aria-pressed=true],nav button:hover{border-color:var(--cream)}
+a,button.link,#clearLock{color:var(--rust);text-underline-offset:3px;text-decoration:underline}
+a:hover,button.link:hover,#clearLock:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+header :focus-visible,.card :focus-visible{outline-color:var(--cream)}
+#main:focus{outline:none}
+.context{border-bottom:1px solid var(--line);padding:12px 0}
+.context label,.tiny,.label,.eyebrow,th,footer,.range{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.context label,.eyebrow{color:var(--rust)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;line-height:1.08;letter-spacing:-.037em}
+h1{font-size:clamp(38px,4.6vw,60px);margin-bottom:6px}
+h2{font-size:clamp(24px,2.6vw,33px);margin:24px 0 8px}
+h3{font-size:23px}
+p{color:var(--muted);max-width:82ch;text-wrap:pretty}
+.intro,#scout{padding:24px 0 20px}
+.intro{align-items:flex-end}
+.eyebrow{margin:8px 0}
+.actions{flex-wrap:wrap;gap:10px;margin:14px 0}
+.intro .actions{margin:0;flex-wrap:nowrap}
+.control{font:500 16px var(--body);color:var(--green);background:#faf4e2;border:1px solid #7e896a;border-radius:4px;padding:7px 10px;max-width:100%;text-overflow:ellipsis;min-width:0}
+button.control,.control:hover{background:var(--green);color:var(--cream)}
+button.control:hover{background:#0d3e22}
+#preset{width:260px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{padding:18px 24px;position:relative;isolation:isolate;overflow:hidden}
+.court{width:216px;position:absolute;right:-10px;top:-20px;opacity:.10;z-index:-1;pointer-events:none}
+.badge{display:inline-grid;place-items:center;font:600 14px var(--mono);min-width:45px;border:1px solid currentColor;padding:4px}
+.pick{min-width:0;display:flex;max-width:100%;align-items:center}
+.pick select{appearance:none;background:transparent;padding:0 26px 0 0;font:600 25px var(--display);letter-spacing:-.04em;max-width:100%;text-overflow:ellipsis;border:none}
+.pick:after{content:"";border-right:2px solid;border-bottom:2px solid;width:8px;height:8px;transform:rotate(45deg);margin:-5px 5px 0 -16px;pointer-events:none;flex-shrink:0}
+option{background:var(--cream);color:var(--green)}
+.numbers{margin:16px 0 8px;gap:20px}
+.label{color:#e3dbc3}
+.value{font:500 clamp(27px,3.2vw,42px)/1.25 var(--mono);letter-spacing:-.07em}
+.change{text-align:right;margin-left:auto}
+.change .value{font-weight:700}
+.arrow{font-size:25px;margin-top:16px}
+.up{color:var(--green)}
+.down{color:var(--rust)}
+.card .down,.card .up{color:var(--cream)}
+.range{grid-area:range;letter-spacing:0;text-transform:none;color:#e3dbc3;min-height:17px}
+.receives{font-size:16px;align-items:baseline;line-height:1.3;border-top:1px solid #ffffff44;padding:12px 0 6px}
+.note{padding:12px 0 20px;font-size:15px;max-width:none}
+.hint{font-size:15px}
+.bar{margin:4px 0 12px}
+.tabs{border:1px solid var(--green);gap:0}
+.tabs button{font:500 15px var(--body);padding:0 18px}
+.tabs button[aria-pressed=true]{background:var(--green);color:var(--cream)}
+.tabs button:hover{text-decoration:underline;text-underline-offset:4px}
+.sheet{border-top:2px solid var(--green);margin-bottom:16px}
+.sheet .row{padding:14px 0}
+table{width:100%;border-collapse:collapse;font:14px/1.35 var(--mono);font-variant-numeric:tabular-nums}
+th,td{padding:9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e4d7b7;letter-spacing:.03em}
+td:first-child,th:first-child{text-align:left;white-space:normal}
+td:first-child{font:500 16px var(--body)}
+td label,button.link{cursor:pointer;text-align:left;font:inherit}
+#sheets td,#offers td,#market td{padding-block:4px}
+td small{color:var(--muted);font:11px var(--mono);margin-left:5px}
+td input{width:18px;height:18px;flex-shrink:0}
+input{margin:0;accent-color:var(--green)}
+tr.chosen td,tr:has(button[aria-pressed=true].link) td{background:#e4d4ac}
+tr:hover td{background:#14532d0c}
+.status{font:14px var(--mono);text-decoration:underline dotted;text-underline-offset:4px;min-width:60px}
+.status[aria-pressed=false],#warning{color:var(--rust);font-weight:bold}
+#warning{padding-top:10px}
+details{padding:8px 0;border-top:1px solid var(--green);margin-top:16px}
+summary{font:600 22px/1.2 var(--display);padding:10px 2px;letter-spacing:-.025em}
+details p,#historyResult p{margin:12px 0}
+footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 32px}
+.scrolling{overflow:auto;max-width:100%;margin-top:14px}
+.scrolling:focus-visible{outline-offset:1px}
+#market .scrolling,#offers .scrolling{max-height:490px}
+.scrolling th{position:sticky;top:0;z-index:1}
+.scrolling button:focus-visible{outline-offset:-2px}
+.scrolling button{scroll-margin-top:54px}
+#loss{font:500 23px/1.25 var(--display);padding:14px 0;border-block:1px solid var(--line);margin:18px 0 10px}
+.actions label{align-items:flex-start;flex-direction:column;gap:5px;max-width:100%;font-size:15px}
+#market button,#offers button{padding:0}
+.spark{display:inline-block;vertical-align:middle;width:92px;margin-right:10px;height:14px;position:relative;border-inline:1px solid var(--line)}
+.spark:before{position:absolute;content:"";top:-2px;bottom:-2px;left:50%;border-left:1px solid currentColor}
+.spark i{position:absolute;height:8px;top:3px;background:currentColor}
+#metrics{display:flex;flex-wrap:wrap;gap:22px;margin:16px 0}
+.stat{border-top:2px solid var(--green);padding-top:10px;flex:1;min-width:120px}
+.stat .value{display:block}
+#scores{margin-top:20px}
+#scores .badge{margin-right:12px;border:none;font-size:13px}
+#terms label{display:inline-flex;margin-right:20px}
+#terms input{width:150px}
+#package{width:min(100%,440px)}
+#historyResult ul{padding-left:24px}
+@media(max-width:980px){
+main,.wrap{padding:0 20px}.grid{gap:16px}.intro,.bar{align-items:flex-start;flex-direction:column}.card{padding:12px 16px}.numbers{gap:12px}.pick select{font-size:21px}td,th{padding:7px 5px}td label{gap:7px}.spark{width:55px}.range{font-size:11px}
+}
+@media(max-width:800px){
+#sheets,.scouting{grid-template-columns:minmax(0,1fr)}.arrow,.tiny#window{display:none}.label{font-size:11px}.team{gap:8px}.pick select{font-size:20px}.brand{font-size:21px}nav{gap:16px}.context label{width:100%;justify-content:space-between}.scouting{gap:0}
+}
+@media(max-width:680px){
+main,.wrap{padding:0 14px}.wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:10px}.brand{font-size:19px;gap:8px}.brand svg{width:23px;height:23px}nav{width:100%;justify-content:space-between;gap:8px}nav button{font-size:13px}
+.context{padding:7px 0}.context label{font-size:10px;gap:6px}.control{padding:6px 8px}.grid{gap:12px}#cards{grid-template-columns:minmax(0,1fr)}.intro,#scout{padding:14px 0}.intro .actions,#preset{width:100%}.intro .actions{justify-content:flex-end}.card{padding:7px 14px 10px}.court{width:156px}.numbers{margin:4px 0 6px}.value{font-size:26px}.arrow{display:block;font-size:20px}.badge{font-size:12px;min-width:40px}.receives{padding:7px 0 5px;font-size:14px;gap:8px}.label{font-size:10px}.note,.hint{font-size:14px}.bar{gap:8px}.tabs{width:100%}.tabs button{flex:1;padding:0 4px}.sheet .tiny{font-size:10px}h3{font-size:20px}table{font-size:12px}th{font-size:10px}td:first-child{font-size:15px}.status{font-size:12px;min-width:45px}td label{gap:6px}.long{display:none}#scores .badge{min-width:0;padding:0;margin:0}#scores th{white-space:normal}#metrics{gap:12px}.stat{min-width:40%}.scouting .actions{width:100%}#market .scrolling,#offers .scrolling{max-height:342px}#history label{display:block}#package{display:block;margin-top:6px}#scout .actions label,#scout select{width:100%}p{font-size:16px}.range{min-height:0}footer{font-size:10px}
+}
+@media(max-width:370px){
+.arrow,.spark{display:none}th,td{padding-inline:3px}.value{font-size:23px}.numbers{gap:8px}.range{font-size:10px}nav button{font-size:12px}td:first-child{overflow-wrap:anywhere}
+}
+#ticker{position:sticky;top:0;z-index:3;background:var(--green);color:var(--cream);text-align:center}
+#ticker button{width:100%;font:500 14px var(--mono);white-space:pre}
+#ticker :focus-visible{outline-color:var(--cream);outline-offset:-4px}
+#sheets :is(button,input){scroll-margin-top:65px}
+#sheets td:first-child{overflow-wrap:anywhere}
+#override{margin-bottom:12px}
+#production summary{font-size:19px}
+#historyResult h3{margin-top:20px}
+#scout .actions select{width:100%}
+#scout .actions label{flex:1;min-width:min(100%,215px)}
+#scores .scrolling{margin:0}
+.card{display:flex;flex-direction:column}
+.range{margin-top:auto}
+@media(max-width:680px){#scout .actions{gap:6px}#scout .actions label{flex-direction:row;align-items:center;min-width:100%}#scout .actions select{width:60%;margin-left:auto}#ticker button{font-size:12px}}
+#ticker{position:fixed;left:0;right:0;top:0}
+.court{right:0}
+#reset{flex-shrink:0}
+@media(max-width:370px){.context label{font-size:9px}.context select{width:202px;flex-shrink:0}.numbers{gap:16px}}
+#scout label select{flex-shrink:0}
+#scout .actions{margin:12px 0}
+#scout #production{margin:8px 0 0;padding:0;border-top:0;border-bottom:1px solid var(--line)}
+#loss{border-bottom:0;margin:10px 0 0;padding:12px 0 0}
+#buyer:focus-visible{outline-offset:1px}
+#threshold{font-size:16px}
+@media(max-width:680px){
+#scout h1{font-size:clamp(27px,8vw,36px)}
+#loss{font-size:19px}
+#scout .actions select{width:65%}
+#scout .actions label{font-size:14px}
+#scout .scouting h2{margin-top:16px}
+#scout #production summary{font-size:17px}
+#scout .scrolling{margin-top:8px}
+}
+
+/* Roster evidence, player search and held-out diagnostics */
+#context{flex-wrap:wrap}
+#ledger .scrolling,#matches .scrolling{max-height:398px}
+#matches td small{display:block;margin:3px 0 0;font-size:12px}
+#matches td{vertical-align:middle}
+#matches button{font:inherit;text-align:left}
+#matches td:first-child{width:33%}
+#criteria .check{flex-direction:row;align-items:center;align-self:end;gap:10px;flex:2}
+.check input{width:20px;height:20px;flex-shrink:0}
+#league,#explain{margin:0;padding:0;border-bottom:1px solid var(--line)}
+#league summary,#explain summary{font-size:19px}
+#explain{margin-bottom:15px}
+#matchCount,#capTotal,#rosterNotice{font-weight:600;color:var(--green)}
+#matchCount{margin-top:4px}
+#rosterNotice:not(:empty){margin-top:10px}
+#parts tr:last-child{font-weight:700;background:#e4d7b7}
+#ledger td:first-child{font-family:var(--mono);font-size:13px}
+#ledger td:nth-child(2){text-align:left;font-family:var(--body);font-size:16px}
+#rosterAudit{margin-top:14px}
+#calTable table,#gaffordTable table{max-width:900px}
+#scout #production{margin-top:0}
+#optionHolmes{min-width:120px}
+#scout .check{cursor:pointer}
+@media(max-width:800px){
+ #context{gap:4px}
+ #context label{min-height:40px}
+ #context .control{width:62%;min-height:40px}
+ #league summary,#explain summary{font-size:17px}
+ #criteria .check{max-width:100%;min-width:100%}
+ #matches td small{font-size:10px}
+ #matches td:first-child{width:auto}
+ #matches td{white-space:normal}
+ #matches td button{overflow-wrap:anywhere}
+ #parts .scrolling{margin-top:2px}
+ #gafford label{flex-wrap:wrap}
+}
