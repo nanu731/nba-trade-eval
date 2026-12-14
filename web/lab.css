@@ -232,3 +232,19 @@ main,.wrap{padding:0 14px}.wrap{flex-direction:column;align-items:flex-start;gap
 #costPanel{margin:0 0 12px;border-top:none;padding:0}
 #costPanel summary{font-size:19px}
 #costPanel .cost{margin-bottom:22px}
+
+#rolePanel{margin:0;padding:0}
+#rolePanel summary{font-size:20px}
+#rolePanel .actions label{flex:1;min-width:min(190px,100%)}
+#rolePanel select{width:100%}
+#roleHelp,#roleEvidence p,#addition{font-size:15px}
+#roleResult,#roleEvidence strong{color:var(--green);font-weight:600}
+#roleEvidence{margin-bottom:16px}
+#roleEvidence td small{display:block;margin:0}
+#roleEvidence th{white-space:normal}
+#roleEvidence .scrolling{margin-top:4px}
+#roleEvidence .grid{align-items:start}
+#roleEvidence .grid>div{min-width:0}
+#testAddition{padding-left:0}
+#roleFlag{font-weight:600;color:var(--rust)}
+@media(max-width:680px){#roleEvidence .grid{grid-template-columns:minmax(0,1fr)}#rolePanel .actions label{min-width:100%}}

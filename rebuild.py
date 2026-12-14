@@ -117,7 +117,7 @@ def main():
     patterns = ('src/*.py', 'tests/*.py', 'tests/*.cjs', 'web/*.js', 'web/*.css', 'web/*.html',
                 'requirements*.txt', 'docs/METHODOLOGY.md', 'docs/protocol.md', 'docs/fit_study.md',
                 'docs/placebo.md', 'data/roster_additions.csv', 'data/roster_evidence.csv',
-                'docs/continuity.md', 'docs/prospective.md', 'docs/opening_sensitivity.md',
+                'docs/box_prior.md', 'docs/continuity.md', 'docs/prospective.md', 'docs/opening_sensitivity.md',
                 'data/opening_audit.csv', 'data/charges.csv', 'data/trades.csv', 'data/boxes_manifest.csv')
     for pattern in patterns:
         for src in sorted(ROOT.glob(pattern)):
@@ -185,6 +185,9 @@ def main():
     run('verify_studies.py')
     run('roster_evidence.py')
     run('adjusted.py')
+    run('context_check.py')
+    run('box_prior.py')
+    run('-m', 'unittest', 'test_box_prior')
     run('verify_returns.py')
     run('verify_pairs.py')
     run('opening_audit.py', *(['--history', str(history)] if args.diagnostics else []))

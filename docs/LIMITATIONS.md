@@ -61,3 +61,7 @@ See verification.md. Earlier errors did not reliably deliver 80% season coverage
 Screening thousands of packages can select fragile gains. The refit ranges do not adjust for searching across offers. No pair in the [three worked cases](pairs.md) cleared zero at both lower endpoints. Only 86 of 525 adjusted players have [annual charges](charges.md). A cost limit changes which offers can be considered. The estimate excludes remaining cash, transaction adjustments and team payroll rules.
 
 [Pregame reports](opening_audit.md) cover 53 of 90 development openers and postdate the October 1 basketball cutoff. [Shared game workload](continuity.md) cannot establish who played together on the floor. Neither study supplies an unseen forecast. The [next evaluation](prospective.md) needs contemporaneous roster captures and independent timestamp evidence.
+
+## Player interpretation
+
+A negative player rating and a negative trade projection answer different questions. Ratings depend on shared game minutes, game states and team results. Even the production adjustment cannot isolate on-court lineups or forecast how creation duties would change next to a new ball handler. The default roster also assigns minutes to fringe players. Bench and named substitutions are user hypotheses. See [the Cunningham and Burks comparison](context_check.md).

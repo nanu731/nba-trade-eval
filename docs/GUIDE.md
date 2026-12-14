@@ -1,4 +1,4 @@
-# NBA Trade Lab v3
+# NBA Trade Lab v4
 
 Open **TradeLab.html** in a browser. The file includes all calculations needed for the interactive views and works offline. The source links open external sites only when selected. This is a private historical study. No paid service or inference server is required.
 
@@ -12,6 +12,16 @@ See **CASES.md** for worked comparisons of Hart, Green and Jerome.
 4. **Active** takes a player out of both rotations. **Minute changes** shows who absorbs the playing time. In **Link a second trade**, a delay of 100% leaves no time for the follow-up to contribute.
 5. **Deals** preserves the original February replay. Detroit’s change across all deadline transactions is about −0.26. Adding that to the isolated result would double count the transaction. Explore the Knicks–Pistons pick scenarios or the Dallas–Washington contract option.
 6. Choose an opening snapshot for a full regular season. Changing snapshots clears the deal and workload. **Backtest** remains fixed throughout.
+
+## Test a player's role
+
+1. In **Trade lab**, choose **What if · Cade Cunningham to NY**. The original estimate is −1.24. This example isolates an addition with no trade return. The menu also has an Alec Burks example.
+2. Leave minutes projected and the impact adjustment at zero. Under **Take minutes from**, choose Malachi Flynn first and share the cut with Evan Fournier. This gives Cunningham the same 20.8 minutes. The estimate changes to +0.31. Inspect **Minute changes** to check the entire rotation.
+3. Read the methods side by side. **Rating** is the model’s estimate of the player’s contribution per 100 possessions while playing. **Needed** is the rating he would need for that team to break even on the entire deal. Each row re-estimates everyone using the same minutes. The range on the team card belongs only to the original model and includes any manual adjustment.
+4. Test another workload or add a hypothetical change to the incoming player’s rating. A +1 adjustment over 24 minutes adds 0.50 to that team’s projected net rating. The assumption does not change the fitted values. Use **Reset role** to undo it.
+5. For another player, open **Players**, choose a destination and select **Test … without a return**. To test an exchange, choose an offer instead. Trade lab role changes apply only to the open deal. The destination list and return search retain proportional minutes and original ratings.
+
+Role controls are available on all snapshots. The four-method comparison applies to February 2024 only. The two named shortcuts set roster choices without altering the estimator.
 
 ## Compare packages
 

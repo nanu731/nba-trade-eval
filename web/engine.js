@@ -19,19 +19,52 @@ function rotation(ps, lock=null){
   }
   return result;
 }
+// Give the incoming player a specified role without changing his old team.
+// Start with the active post-trade teammates playing all 240 minutes. Use
+// the chosen group first, then take any shortfall proportionally elsewhere.
+function roleRotation(ps,lock){
+  if(!lock.first)return rotation(ps,lock.mp==null?null:lock);
+  const base=rotation(ps);
+  const incoming=base.find(p=>p.id===lock.id);
+  if(!incoming)return base;
+  const mp=lock.mp??incoming.mp;
+  if(!Number.isFinite(mp)||mp<0||mp>48)throw Error('Invalid minutes');
+  if(ps.length===5)return rotation(ps,{id:lock.id,mp});
+  const rest=rotation(ps.filter(p=>p.id!==lock.id)).sort((a,b)=>b.mp-a.mp||a.id-b.id);
+  const preferred=rest.filter((p,i)=>lock.first==='bench'?i>=5:
+    lock.first==='guards'?p.pos.includes('G'):p.id===Number(lock.first)||p.id===Number(lock.second));
+  let take=mp;
+  for(const group of [preferred,rest.filter(p=>!preferred.includes(p))]){
+    const available=group.reduce((s,p)=>s+p.mp,0);
+    if(!available||!take)continue;
+    const used=Math.min(take,available);
+    for(const p of group)p.mp*=1-used/available;
+    take-=used;
+  }
+  incoming.mp=mp;
+  return [...rest,incoming];
+}
 function points(ps){return ps.reduce((s,p)=>s+p.mp*p.impact/48,0)}
 function rate(code,ps,lock=null){
-  const club=DATA.teams[code], players=rotation(ps,lock);
+  const club=DATA.teams[code], players=lock?roleRotation(ps,lock):rotation(ps);
+  const entrant=lock&&players.find(p=>p.id===lock.id);
+  if(entrant&&lock.shift){
+    if(!Number.isFinite(lock.shift))throw Error('Invalid impact adjustment');
+    entrant.shift=lock.shift;
+    entrant.impact+=lock.shift;
+  }
   return {players,net:club.net+points(players)-points(rotation(club.players))};
 }
 function interval(before,after) {
   const diffs=new Float64Array(200);
+  let offset=0;
   for(const [team,dir] of [[before,-1],[after,1]])for(const p of team.players){
     const arr=DATA.draws[p.id];
+    offset+=dir*p.mp*(p.shift||0)/48;
     for(let i=0;i<200;i++)diffs[i]+=dir*p.mp*arr[i]/4800;
   }
   diffs.sort();
-  return [diffs[20],diffs[179]];
+  return [diffs[20]+offset,diffs[179]+offset];
 }
 
 // Recreate the deadline blend with a new, league-centered rotation component.
@@ -134,4 +167,18 @@ function expandOpening(source,change){
 function withinBudget(delta,seller,buyer){
  if(seller==='any'&&buyer==='any')return true;
  return Number.isFinite(delta)&&(seller==='any'||delta<=+seller)&&(buyer==='any'||-delta<=+buyer);
+}
+
+// Compare specifications at identical minutes. All players change basis together.
+function compareFits(keep,deal,id,alternatives){
+ const player=deal.players.find(p=>p.id===id);
+ const fits=[['Original fit',null],...Object.entries(alternatives)];
+ return fits.map(([name,values])=>{
+   const coefficient=p=>values?values[p.id]:p.impact-(p.shift||0);
+   const total=side=>side.players.reduce((sum,p)=>sum+p.mp*coefficient(p)/48,0);
+   const impact=coefficient(player);
+   const delta=total(deal)-total(keep);
+   const needed=player.mp>0?impact-48*delta/player.mp:null;
+   return {name,impact,needed,delta};
+ });
 }

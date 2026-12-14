@@ -43,6 +43,22 @@ def annual_charges(deadline, packages):
     return frame.set_index('pid').to_dict('index')
 
 
+def deadline_checks(deadline, additions):
+    context = load('results/context_check.json')
+    box = load('results/box_prior.json')
+    players = [p for t in deadline['teams'].values() for p in t['players']]
+    players.extend(row['player'] for row in additions)
+    ids = {str(p['id']) for p in players}
+    fits = {'Six-month fit': box['direct'], 'With box stats': box['impact'],
+            'Team margins removed': context['residual']}
+    if any(set(fit) != ids for fit in fits.values()):
+        raise ValueError('Incomplete deadline comparison')
+    for player in players:
+        if abs(context['original'][str(player['id'])] - player['impact']) > 1e-7:
+            raise ValueError('Deadline fit mismatch')
+    return dict(fits=fits, scores=box['scores']['pooled'])
+
+
 def payload():
     deadline = load('results/replay.json')
     for club in deadline['teams'].values():
@@ -88,7 +104,8 @@ def payload():
     fit=pd.read_csv('results/fit_metrics.csv').query("sample=='evaluable'").set_index('model').rmse.to_dict()
     adjusted=load('results/adjusted.json')
     assert all(len(a['draws'])==200 and a['date']<'2024-02-07' for a in adjusted['additions'])
-    return dict(openings=membership['changes'], openingSummary=membership['summary'],
+    return dict(checks=deadline_checks(deadline, adjusted['additions']),
+                openings=membership['changes'], openingSummary=membership['summary'],
                 continuity=load('results/continuity.json')['metrics'], charges=annual_charges(deadline, packages), additions=adjusted['additions'],departures=departures.to_dict('records'),gafford=load('data/gafford.json'),
                 calibration=load('results/calibration_summary.json'),fit=fit,placebo=checks,
                 playoffs=pd.read_csv('results/playoffs_metrics.csv').query("unit=='game'").to_dict('records'), snapshots=snapshots, scores=scores, metrics=metrics.to_dict('index'),

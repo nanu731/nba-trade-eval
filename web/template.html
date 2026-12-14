@@ -33,11 +33,26 @@
 <div class="sr" id="announce" aria-live="polite" aria-atomic="true"></div>
 <p role="alert" hidden id="warning"></p>
 <p class="note" id="caution"></p>
+<p id="cutNotice" role="status"></p>
+<details id="rolePanel" hidden>
+<summary id="roleTitle">Test a player’s role</summary>
+<div class="actions">
+<label>Incoming player<select id="rolePlayer" class="control"></select></label>
+<label>Minutes after trade<select id="roleMinutes" class="control"></select></label>
+<label>Take minutes from<select id="roleFirst" class="control"></select></label>
+<label id="otherCut" hidden>Share the cut with<select id="roleSecond" class="control"></select></label>
+<label>Impact adjustment / 100<select id="roleShift" class="control"></select></label>
+</div>
+<p id="roleResult" role="status"></p>
+<p id="roleCuts"></p>
+<p id="roleHelp">Bench means everyone outside the five largest projected workloads. Named players share cuts in proportion to their minutes. The rest of the rotation covers any shortfall. Your impact adjustment shifts each refit equally. Switching players resets the role.</p>
+<div id="roleEvidence"></div>
+</details>
 <details id="explain"><summary>What drives the change?</summary>
-<div class="grid"><div id="parts"></div><div><p>Incoming players add their projected minutes × impact ÷ 48. Outgoing players remove their previous contribution. Everyone who stays gains or loses minutes.</p><p>These three changes add up to the net change before rounding. A departing player with negative estimated impact can raise the team projection.</p></div></div><p id="exposure"></p><div id="breakEven"></div>
+<div class="grid"><div id="parts"></div><div><p>Incoming players add their projected minutes × impact ÷ 48. Outgoing players remove their previous contribution. Everyone who stays gains or loses minutes.</p><p>These three changes add up to the net change before rounding. A player’s estimate reflects the lineups and teams he played for. A negative estimate alone cannot tell us whether his new team gets worse.</p></div></div><p id="exposure"></p><div id="breakEven"></div>
 </details>
 <details id="costPanel" hidden><summary id="costTitle">Annual charges</summary><div id="costResult" class="cost"></div></details>
-<div hidden id="override"><span id="overrideText"></span> <button id="clearLock">Use projected minutes</button></div>
+<div hidden id="override"><span id="overrideText"></span> <button id="clearLock">Reset role</button></div>
 <div class="row bar">
 <div class="tabs"><button id="buildTab" aria-pressed="true">Build deal</button><button id="minutesTab" aria-pressed="false">Minute changes</button></div>
 <p class="hint" id="hint"></p>
@@ -55,7 +70,7 @@
 <div id="scenarios" role="status"></div><p>The combined estimate weights both rotations by time in use. The second step adds the difference from the first deal alone. No payroll savings or legal clearance assumed.</p></details>
 <details class="std-disclosure"><summary>Method</summary>
 <p id="method"></p>
-<p>Everyone on the selected roster starts available. A date next to a name flags a last listing before January 10, 2024. Verify that player’s status before relying on this scenario. Select Active to remove a player from both rotations, even after a trade. Each rotation splits 240 minutes by recent workload, capped at 48 per player. MPG estimates minutes when used, with a 12-minute prior. This can overstate bench minutes. Impact measures a player’s association with scoring margin after adjusting for teammates and opponents. A dash for impact means no prior minutes. Those players get zero impact in every refit, making their uncertainty look too small.</p>
+<p>Everyone on the selected roster starts available. A date next to a name flags a last listing before January 10, 2024. Verify that player’s status before relying on this scenario. Select Active to remove a player from both rotations, even after a trade. Each rotation splits 240 minutes by recent workload, capped at 48 per player. The Min column shows the keep rotation. The workload behind it uses minutes when used, with a 12-minute prior. This can overstate bench minutes. Rating is a player’s estimated contribution to scoring margin per 100 possessions while playing. It uses game results and minutes to account for teammates and opponents, but shared lineups and coaching can still affect it. A dash for impact means no prior minutes. Those players get zero impact in every refit, making their uncertainty look too small.</p>
 <p>Each range contains the middle 80% of 200 refits that vary the weight of historical weeks. Both sides use the same draws and fixed minutes. The range misses uncertainty from playing time, health, role changes and future performance. It cannot give the odds a trade succeeds.</p>
 <p>All comparisons use reconstructed ESPN box scores. These hypothetical rotations ignore salary matching, roster limits and legal restrictions. Player value depends on displaced minutes in this model. Tactical fit remains unproven. The alternative outcome is unobserved.</p>
 </details>
@@ -95,7 +110,7 @@
 <details id="production"><summary>Individual scoring and assists</summary><p id="playerNote"></p><div id="profile"></div></details>
 <div class="grid scouting">
 <div><h2>Destination gain</h2><p>Choose a team to test a return.</p><div id="market"></div></div>
-<div><h2 id="buyer"></h2><p id="threshold" aria-live="polite"></p><div id="offers"></div></div>
+<div><h2 id="buyer"></h2><p id="addition"></p><button class="link" id="testAddition"></button><p id="threshold" aria-live="polite"></p><div id="offers"></div></div>
 </div>
 <p class="note">Each swap replaces one player on both rosters. A higher number helps the named team. Gains, retention losses and full trade changes overlap and should never be added. No salary, pick, legality or willingness-to-pay assumptions enter this list.</p>
 </section>
@@ -117,7 +132,7 @@ __EXTRAS__
 <section id="test" hidden>
 <div class="intro"><div class="eyebrow">Historical evaluation</div><h1>Forecast backtest</h1>
 <p>How closely did the model predict team net ratings? Smaller root mean squared errors (RMSE) are better.</p></div>
-<h2>One regular season</h2><p id="seasonVerdict"></p><div id="seasonMetrics"></div>
+<h2>One regular season</h2><p id="seasonVerdict"></p><p id="boxScores"></p><div id="seasonMetrics"></div>
 <p class="note">Development covers 90 team seasons from 2022–23 through 2024–25. The final check covers 30 in 2025–26. Earlier work had seen individual statistics from that season. Each roster uses names from its first game. This can omit inactive players.</p>
 <details id="calibration"><summary>How often did the range cover the actual rating?</summary>
 <p>We used earlier errors to set a range around each team’s forecast, targeting 80% coverage. The table counts how often the actual season rating landed inside and shows the average full width per 100 possessions.</p>

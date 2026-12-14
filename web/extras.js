@@ -20,7 +20,7 @@ function destinations(){
  }).sort((a,b)=>b[1]-a[1]);
  const max=Math.max(.01,...list.map(r=>Math.abs(r[1])));
  const current=rotation(ps).find(r=>r.id===p.id);
- $('loss').textContent='Keeping '+p.name+' in the '+c+' rotation ('+current.mp.toFixed(1)+' min) is worth '+signed(loss)+' per 100 versus internal replacement.';
+ $('loss').textContent=p.name+' · '+c+' at '+current.mp.toFixed(1)+' min · Estimated change from keeping him '+signed(loss)+' per 100 versus internal replacement.';
  $('noPrior').textContent=p.minutes?'':'No prior minutes. This player has neutral impact in every refit.';
  $('playerNote').textContent='Changing minutes shifts playing time while holding individual impact fixed. This cannot predict adaptation to a bigger role.';
  if(!chosenBuyer||chosenBuyer===c)chosenBuyer=list[0][0];
@@ -37,6 +37,16 @@ function destinations(){
  function offers(){
   const k=chosenBuyer,club=DATA.teams[k];
   const destMinutes=list.find(r=>r[0]===k)[2];
+  const before=rate(k,club.players),added=rate(k,[...club.players,p],workload);
+  const gain=added.net-before.net;
+  $('addition').textContent='Adding '+p.name+' alone at '+destMinutes.toFixed(1)+' minutes projects '+signed(gain)+' per 100 for '+k+
+    '. Middle 80% of refits · '+rangeLabel(interval(before,added))+'.';
+  $('testAddition').textContent='Test '+p.name+' on '+k+' without a return';
+  $('testAddition').onclick=()=>{
+    openSwap(k,c,[],[p.id],workload?{...workload,destination:k}:null);
+    $('rolePanel').open=true;
+    $('roleTitle').focus({preventScroll:true});
+  };
   const sample=DATA.cut?'previous regular season':'2023–24 before February 7';
   if(p.line){
     const [min,points,assists]=p.line;
@@ -93,12 +103,15 @@ function following(){
  const delay=+$('delay').value/100;
  $('wait').textContent=$('delay').value+'%';
  if(!x||!y||!$('warning').hidden||!trades.some(s=>s.size)){$('scenarios').textContent='Build a valid first deal and choose both players for the second trade.';return}
- const a=project(source,original).net,b=project(source,first).net,d=project(source,first.filter(p=>p!==x).concat(y)).net;
+ const resetCuts=lock?.destination===source&&[+lock.first,+lock.second].includes(x.id);
+ const nextRole=resetCuts?{...lock,first:'',second:''}:lock;
+ const a=project(source,original).net,b=project(source,first).net,d=project(source,first.filter(p=>p!==x).concat(y),nextRole).net;
  const v=DATA.teams[k].net,u=rate(k,other.filter(p=>p!==y).concat(x)).net;
  const code=pair[1-i],second=DATA.teams[code].players;
  const h=project(code,second).net, j=project(code,second.filter(p=>!trades[1-i].has(p.id)).concat(original.filter(p=>trades[i].has(p.id)))).net;
  const row=(t,o,f,g)=>[t,signed(o),signed(f),signed(f*delay+g*(1-delay)),changeCell((g-f)*(1-delay))];
- $('scenarios').innerHTML=table('Linked transaction changes',['Team','Keep','First only','Combined','Step 2 Δ'],[row(source,a,b,d),row(code,h,j,j),row(k,v,v,u)]);
+ $('scenarios').innerHTML=table('Linked transaction changes',['Team','Keep','First only','Combined','Step 2 Δ'],[row(source,a,b,d),row(code,h,j,j),row(k,v,v,u)])+
+   (resetCuts?'<p>The follow-up sends away a named teammate. Step 2 takes minutes from the full rotation.</p>':'');
 }
 function linkSetup(){
  options('from',pair.map(c=>[c,title(c)]),$('from').value);
@@ -138,6 +151,8 @@ function picks(){
 }
 function backtest(){
  const rows=ARCHIVE.scores;
+ const check=ARCHIVE.checks.scores;
+ $('boxScores').textContent='On 90 development team-seasons, adding prior individual box stats to the six-month fit changed opening forecast error from '+check.direct.rmse.toFixed(3)+' to '+check.alternative.rmse.toFixed(3)+'. This exploratory result has no new-season confirmation. It cannot validate individual trades.';
  const rmse=k=>Math.sqrt(rows.reduce((sum,r)=>sum+(r[k]-r.actual)**2,0)/rows.length);
  const base=rmse('baseline'),keep=rmse('keep'),fit=rmse('forecast');
  $('metrics').innerHTML=[['Prior net',base],['Keep roster',keep],['With moves',fit]].map(([k,v])=>'<div class="stat"><span class="tiny">'+k+' RMSE</span><strong class="value">'+v.toFixed(3)+'</strong></div>').join('');

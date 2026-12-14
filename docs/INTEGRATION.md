@@ -37,3 +37,7 @@ The historical hashes above describe earlier private builds. The Ponytail fixes 
 ## Third private build
 
 The diagnostics rebuild reproduced TradeLab.html with SHA-256 `b881d13d54831a89ee232e0d55df4f07e631141bea83ea5907edec7582756533`. The cached Astro preview built 15 pages and checked nine project pages, both listings, inline script and style hashes and 13,889 assets. The staged project page SHA-256 was `50a4731acdafebbccff4a2988940356fb4e644b089be1d74dbdcd446aa7b404a`. Playwright exercised standalone and staged versions at 320, 375, 768 and 1280 CSS pixels. No live site changes.
+
+## Fourth private build
+
+The portable rebuild matched TradeLab.html (SHA-256 `600d5664119ca1e5b7c822889ab4c2c275e6144a06bb6c6f10a8116b5a4987a6`). The staged Astro page digest was `ca6382ca34855db010c08958b6a3e1f9c7e3f4c011dd53484696d5378ec4a201`. The cached site build verified 15 pages, nine project pages and 13,889 assets. Playwright tested the standalone page and offline portfolio copy at 320, 375, 768 and 1280 pixels. The production site remains unchanged.

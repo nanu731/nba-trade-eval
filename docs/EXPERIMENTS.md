@@ -68,3 +68,9 @@ Both tests use 60 team-seasons from 2023–24 and 2024–25. Keep the original r
 | [Restore all 93 plausible assignments](opening_sensitivity.md) to original listings | 4.3547 | 4.4879 | Error rose in both seasons. Offer as a sensitivity check only. |
 
 The [pair search](pairs.md) tests scenario arithmetic. No counterfactual outcomes exist for scoring it. The [2027–28 test](prospective.md) remains unscored. No new model was compared on 2025–26.
+
+## Role sensitivity and earlier production
+
+The [box study](box_prior.md) reduced development team RMSE from 3.979 to 3.786 across 90 team-seasons and improved on the simple 4.213 reference. This merits further study. It does not replace the frozen model. The [team context check](context_check.md) changed the sign of 92 of 505 hypothetical New York additions with prior minutes.
+
+With Cunningham at 20.779 minutes, directing cuts to Flynn and Fournier first changes the original estimate from −1.238 to +0.313. The six-month, production and team-margin checks give −0.629, −0.070 and +1.220 under that same rotation. This scenario followed the initial observation. It demonstrates sensitivity without establishing a likely coaching choice.

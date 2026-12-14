@@ -1,6 +1,6 @@
 # Roadmap
 
-Version 3. The private historical app and cached-site preview pass the checks below. No public release. The current panel supports 2021–22 through 2025–26. The last historical season has already been scored. Do not reuse it for tuning or describe it as untouched.
+Version 4. The private historical app and cached-site preview pass the checks below. No public release. The current panel supports 2021–22 through 2025–26. The last historical season has already been scored. Do not reuse it for tuning or describe it as untouched.
 
 1. 01 and 03 inventory free sources and freeze the validation protocol. 06 independently checks leakage and reserves unseen evaluation periods.
 2. 02 reconstructs one historical deadline. 05 verifies date-specific transaction constraints. 04 scores simple forecasts. 06 repeats from a clean environment. Record all gaps before scaling.
@@ -72,3 +72,13 @@ The active repository is [nanu731/nba-trade-eval](https://github.com/nanu731/nba
 | 06 Audit | Fixed Hart, Green and Jerome scenarios | src/verify_pairs.py, docs/pairs.md, tests/test_engine.cjs | 12,533 eligible pairs, 261 sampled results and five leaders checked | Estimates share fitted player inputs. No observed alternative or bids |
 | 07 App | Roster sensitivity, charges and two-sided returns | web/, src/export.py, TradeLab.html, docs/REVIEW.md | Ponytail review, sorting, search, workload and roster changes, chart and threshold checks | Check comprehension and assistive technology with users |
 | 08 Integration | Processed inputs and original archives, cached NSL site | rebuild.py, tests/smoke.cjs, docs/INTEGRATION.md | 50 Python tests, byte-identical diagnostics rebuild and four Playwright widths on both versions | No public release. Confirm rights, current site and hosting before deployment |
+
+## Fourth private build · Cunningham and Burks review
+
+| Owner | Inputs and task | Outputs | Checks | Remaining work |
+|---|---|---|---|---|
+| 00 Brain | Player and team interpretations, February 7 cutoff | README.md, docs/PROJECT.md, docs/GUIDE.md | Worked NY example with 20.8 fixed minutes and zero manual change | Real coaching choices and trade alternatives are unknown |
+| 03 and 04 | Game margins, lagged box profiles and prior rosters | src/box_prior.py, docs/box_prior.md, tests/test_box_prior.py | Four synthetic tests, RMSE 3.979 → 3.786 over 90 development teams | Validate separately in genuinely unseen data. Preserve the registered future comparison |
+| 06 Audit | 3,213 games through February 6, adjusted roster and original ratings | src/context_check.py, docs/context_check.md, docs/REVIEW.md | 554 coefficients reconstructed, 507 NY comparisons, independent production replication | Shared games cannot identify lineup effects |
+| 05 and 07 | Simulation, active rosters, target minutes and player estimates | web/, src/export.py, tests/test_engine.cjs, tests/smoke.cjs | Minute conservation, named cuts, alternate ratings, linked transactions, warning resets | Priority groups approximate coaching decisions. One role override at a time |
+| 08 Integration | Private app and portfolio shell | rebuild.py, TradeLab.html, docs/INTEGRATION.md | 54 Python tests, numerical checks, identical portable build, four browser widths on both outputs | No public release |

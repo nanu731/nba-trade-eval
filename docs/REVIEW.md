@@ -27,3 +27,9 @@ For later changes, run `/ponytail-review` locally against the diff, review the c
 | Alternate date spellings, blank positions and a seal crossing midnight could undermine the future test. | Require canonical dates, explicit positions and a valid seal window. Synthetic tests also reject an opener on the seal date. |
 
 Independent reconstruction of prior shared use and the ridge solve agreed within 0.000007 points per 100 across 90 team estimates. The [pair audit](pairs.md) checks counts, five leaders and 261 sampled packages against a separate Python implementation. These checks address implementation accuracy only.
+
+## Role controls and additional estimators
+
+Ponytail review found two connected failures. Sending away a named teammate in the second deal could silently concentrate all cuts on the other teammate. The second step now uses the full rotation and reports the change. The missing-teammate notice could also disappear on opening snapshots or persist after changing roles. A separate status message clears on the next edit. Browser tests reproduce both cases.
+
+A date-by-date independent calculation matched pregame profiles within 6 × 10⁻¹⁵, all 90 team projections and 554 deadline ratings within 0.00001. The browser arithmetic matched all 507 New York addition checks for the original and residual models within 0.000000000000005. Tests cover zero and 48 minutes, exactly five active players, partial and full cuts, shifts, refit endpoints, changing player, and unmodified stored estimates.

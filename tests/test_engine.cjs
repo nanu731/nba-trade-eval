@@ -245,3 +245,53 @@ for(const [change,a,b,pass] of [
  [24540278,'25000000','0',true],[24540278,'10000000','0',false]
 ])assert.equal(ctx.withinBudget(change,a,b),pass);
 console.log('PASS two-sided cost limits, exact dollar boundaries and unknown amounts');
+
+// Reproduce the February NY examples with player values held fixed.
+{
+ const data=ctx.DATA=ctx.adjustDeadline(archive.snapshots.deadline,archive.departures,archive.additions);
+ const fits=archive.checks.fits,ny=data.teams.NY.players,keep=rate('NY',ny);
+ const add=id=>[...ny,data.teams.DET.players.find(p=>p.id===id)];
+ const id=4432166,ps=add(id),first='4066668',second='6588';
+ const left=keep.players.filter(p=>[+first,+second].includes(p.id));
+ const remaining=keep.players.filter(p=>![+first,+second].includes(p.id));
+ const room=left.reduce((s,p)=>s+p.mp,0);
+ const paired={id,first,second,mp:null};
+ const normal=rate('NY',ps),changed=rate('NY',ps,paired);
+ const player=changed.players.find(p=>p.id===id);
+ near(player.mp,20.779383922620575);
+ const unassigned=player.mp-room;
+ const expected=player.mp*player.impact/48-ctx.points(left)-ctx.points(remaining)*unassigned/(240-room);
+ near(changed.net-keep.net,expected);
+ near(expected,.3127,.0001);
+ for(const [pid,target] of [[id,[-1.238,-1.461,-1.090,.1415]],[6429,[.547,-.012,.311,1.303]]]){
+   const rows=ctx.compareFits(keep,rate('NY',add(pid)),pid,fits);
+   assert.equal(rows.length,4);
+   rows.forEach((r,i)=>near(r.delta,target[i],.0006));
+ }
+ const before=JSON.stringify(ps);
+ const edits=[0,8,18,room,24,48];
+ for(const mp of edits)for(const how of ['','bench','guards',first]){
+   const settings={...paired,mp,first:how};
+   const trial=rate('NY',ps,settings);
+   near(trial.players.reduce((s,p)=>s+p.mp,0),240);
+   assert(trial.players.every(p=>p.mp>=0&&p.mp<=48));
+   near(trial.players.find(p=>p.id===id).mp,mp);
+   const shifted=rate('NY',ps,{...settings,shift:3});
+   const bump=mp*3/48;
+   near(shifted.net-trial.net,bump);
+   const bounds=interval(keep,trial);
+   interval(keep,shifted).forEach((n,i)=>near(n-bounds[i],bump));
+   const c=ctx.components(keep,shifted);
+   near(c.incoming+c.outgoing+c.retained,shifted.net-keep.net);
+   const rows=ctx.compareFits(keep,shifted,id,fits);
+   near(rows[0].delta,trial.net-keep.net);
+   if(!mp)assert(rows.every(r=>r.needed===null));
+   else for(const r of rows)near((r.impact-r.needed)*mp/48,r.delta);
+ }
+ assert.equal(JSON.stringify(ps),before);
+ assert.throws(()=>rate('NY',ps,{...paired,mp:49}));
+ assert.throws(()=>rate('NY',ps.slice(-5),{...paired,mp:47}));
+ near(rate('NY',ps.slice(-5),paired).players.at(-1).mp,48);
+ near(rate('NY',ny,paired).net,keep.net);
+ console.log('PASS NY case study, model checks, role minutes, thresholds, paired shifts and snapshots');
+}

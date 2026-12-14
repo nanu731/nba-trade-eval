@@ -6,6 +6,21 @@
 
 ![Trade Lab comparing the Knicks and Pistons at the February 2024 deadline, with estimated changes of +1.39 and −1.29 points per 100 possessions](docs/preview.png)
 
+## Whose minutes does Cade Cunningham take?
+
+The original February 2024 model gives Cunningham a rating of −1.21 and Alec Burks +3.56. It infers ratings from whole-game margins and minutes. Teammates who usually play together can share credit or blame.
+
+Give Cunningham 20.8 minutes in New York without sending anyone back. If every Knick loses the same share of playing time, the model projects **−1.24** per 100. Take Evan Fournier’s and Malachi Flynn’s projected minutes first and the same model projects **+0.31**. The second refit range runs from −0.66 to +0.94. Both are hypothetical rotations.
+
+Try **What if · Cade Cunningham to NY** in the trade menu. Compare [role settings](docs/GUIDE.md#test-a-players-role), [team context](docs/context_check.md) and [earlier box stats](docs/box_prior.md). The evidence cannot establish that the Knicks would be worse with Cunningham.
+
+<details>
+<summary>Compare the four estimates at the same minutes</summary>
+
+![Cunningham on the Knicks with Fournier and Flynn giving up minutes first. The four estimates range from −0.63 to +1.22.](docs/role.png)
+
+</details>
+
 ## A trade for Josh Hart
 
 On the adjusted February 7, 2024 rosters, keeping Hart is worth an estimated **1.03 points per 100 possessions** to New York compared with distributing his minutes among teammates. Washington gains the most from adding him outright at **+2.00**. What happens when the other team has to give up a player?
@@ -90,7 +105,7 @@ python rebuild.py --portable --out build
 (cd build && node test_engine.cjs)
 ```
 
-The build verifies input hashes, reruns the forecasts, executes 50 Python tests and writes the app and a run manifest to `build/`. The Node check compares the rebuilt JavaScript calculations with Python results, including 2,025 one-for-one swaps, counts across 12,533 eligible pairs and detailed results for 261 sampled pairs. [Reproduction guide](docs/GUIDE.md) covers browser tests and the separate archive rebuild.
+The build verifies input hashes, reruns the forecasts, executes 54 Python tests and writes the app and a run manifest to `build/`. The Node check compares the rebuilt JavaScript calculations with Python results, including 2,025 one-for-one swaps, counts across 12,533 eligible pairs and detailed results for 261 sampled pairs. [Reproduction guide](docs/GUIDE.md) covers browser tests and the separate archive rebuild.
 
 ## Repository guide
 
