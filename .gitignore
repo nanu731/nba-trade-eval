@@ -1,0 +1,24 @@
+# Local environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+.DS_Store
+node_modules/
+.playwright-mcp/
+
+# Reconstructed reports and local source archives
+/build*/
+/results/
+/data/*
+!/data/boxes.parquet
+!/data/boxes_manifest.csv
+!/data/roster_evidence.csv
+!/data/roster_additions.csv
+!/data/trades.csv
+!/data/draft.csv
+!/data/playoffs_metrics.csv
+*.log
+*.zip

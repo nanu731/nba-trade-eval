@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.parquet binary
+*.png binary
+*.jpg binary
+TradeLab.html linguist-generated=true
+data/*.csv linguist-generated=true
